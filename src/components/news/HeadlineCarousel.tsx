@@ -4,6 +4,7 @@ import { useCarousel } from '../../hooks/useCarousel';
 import { Button } from '../ui/Button';
 import { EmptyState } from '../ui/States';
 import { ArticleImage } from './ArticleImage';
+import { articlePath } from '../../services/articleLookup';
 
 const fullDate = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
@@ -44,7 +45,7 @@ export function HeadlineCarousel({ articles }: { articles: readonly NewsArticle[
             {article.publisher === 'cnn' ? 'CNN Indonesia' : 'CNBC Indonesia'}
           </p>
           <h1>
-            <Link to={`/news/${article.id}`}>{article.title}</Link>
+            <Link to={articlePath(article)}>{article.title}</Link>
           </h1>
           {article.description && <p className="headline-summary">{article.description}</p>}
           {date && !Number.isNaN(date.getTime()) && (
@@ -53,11 +54,11 @@ export function HeadlineCarousel({ articles }: { articles: readonly NewsArticle[
               <time dateTime={date.toISOString()}>{fullDate.format(date)}</time>
             </p>
           )}
-          <Link className="read-more" to={`/news/${article.id}`}>
+          <Link className="read-more" to={articlePath(article)}>
             Baca Selengkapnya <i className="bi bi-arrow-up-right" aria-hidden="true" />
           </Link>
         </div>
-        <Link className="headline-image-link" to={`/news/${article.id}`} aria-label={article.title}>
+        <Link className="headline-image-link" to={articlePath(article)} aria-label={article.title}>
           <ArticleImage src={article.imageUrl} alt="" priority />
         </Link>
       </div>

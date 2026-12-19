@@ -113,15 +113,13 @@ try {
   const articleLink = cards().last().locator('h3 a');
   const articlePath = await articleLink.getAttribute('href');
   await articleLink.click();
-  assert(new URL(page.url()).pathname === articlePath);
-  await page.getByRole('heading', { name: 'Fondasi detail berita' }).waitFor();
+  assert(new URL(page.url()).pathname + new URL(page.url()).search === articlePath);
+  await page.getByRole('heading', { name: 'Artikel uji antarmuka', exact: true }).waitFor();
   await page.reload();
   await page
     .getByText('Artikel uji antarmuka. Fixture ini tidak mewakili artikel atau sumber berita asli.')
     .waitFor();
-  result.checks.push(
-    'Article links use durable IDs and existing placeholder supports cold refresh',
-  );
+  result.checks.push('Development article fixture remains explicitly labeled through cold refresh');
   for (const count of [0, 1, 2]) {
     await open(`/?count=${count}`);
     if (!count) await page.getByText('Belum ada headline untuk ditampilkan.').waitFor();

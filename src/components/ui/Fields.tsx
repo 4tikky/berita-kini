@@ -33,7 +33,11 @@ export function Input({
         }
       />
       {(error || hint) && (
-        <p id={descriptionId} className={error ? 'field-error' : 'field-hint'}>
+        <p
+          id={descriptionId}
+          className={error ? 'field-error' : 'field-hint'}
+          role={error ? 'alert' : undefined}
+        >
           {error || hint}
         </p>
       )}
@@ -67,7 +71,11 @@ export function Textarea({
         }
       />
       {(error || hint) && (
-        <p id={descriptionId} className={error ? 'field-error' : 'field-hint'}>
+        <p
+          id={descriptionId}
+          className={error ? 'field-error' : 'field-hint'}
+          role={error ? 'alert' : undefined}
+        >
           {error || hint}
         </p>
       )}

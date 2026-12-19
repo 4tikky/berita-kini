@@ -20,7 +20,7 @@ async function inspect(directory) {
         `Reference content found: ${file}`,
       );
       assert(
-        !/ui-fixture=|ILUSTRASI UJI|Menjelajahi Ruang Publik|Pratinjau UI|Network test|Deterministic intercepted summary/.test(
+        !/ui-fixture=|ILUSTRASI UJI|Menjelajahi Ruang Publik|Pratinjau UI|Network test|Deterministic intercepted summary|Detail network test|Local reply test|Memory only test/.test(
           content,
         ),
         `Development fixture leaked into production: ${file}`,

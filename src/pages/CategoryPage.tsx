@@ -7,10 +7,12 @@ import { FeedAvailability } from '../components/news/FeedAvailability';
 import { ErrorState, LoadingSkeleton } from '../components/ui/States';
 import { useNewsCollection } from '../hooks/useNewsCollection';
 import { NotFoundPage } from './RoutePlaceholders';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 function CategoryCollection({ category }: { category: NewsCategory }) {
   const collection = useNewsCollection(category);
   const label = CATEGORIES.find(({ slug }) => slug === category)!.label;
+  useDocumentTitle(`Berita ${label}`);
   return (
     <Container className="category-page">
       <nav className="breadcrumb" aria-label="Breadcrumb">

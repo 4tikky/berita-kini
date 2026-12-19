@@ -226,14 +226,21 @@ try {
       'Trimmed case-insensitive search, URL refresh, reset, page Back/Forward, no matches',
     );
     const href = await cards(page).first().locator('h3 a').getAttribute('href');
+    const articleTitle = await cards(page).first().locator('h3 a').innerText();
     await cards(page).first().locator('h3 a').click();
-    await page.getByText(/Artikel tersedia dalam cache:/).waitFor();
+    await page
+      .locator('.article-content')
+      .getByRole('heading', { name: articleTitle, exact: true, level: 1 })
+      .waitFor();
     assert.equal(new URL(page.url()).pathname, href);
     await page.reload();
-    await page.getByText(/Artikel belum tersedia dalam cache/).waitFor();
+    await page
+      .locator('.article-content')
+      .getByRole('heading', { name: articleTitle, exact: true, level: 1 })
+      .waitFor();
     assert(
       (
-        await page.getByRole('link', { name: /Buka artikel di sumber asli/ }).getAttribute('href')
+        await page.getByRole('link', { name: /Baca Artikel Lengkap/ }).getAttribute('href')
       ).startsWith('https://www.cnnindonesia.com/'),
     );
     result.checks.push(

@@ -79,3 +79,7 @@ No alternative service is needed: both supplied APIs work with the case correcti
 ## Phase D integration follow-up
 
 The homepage now concurrently observes the existing CNN/CNBC latest query options. All eight category pages use approved mappings; Terbaru reuses latest caches and topics use only CNN. A limited production-browser live check returned HTTP 200 for the two latest feeds, seven CNN topics and case-sensitive backup lifestyle endpoint: 200 aggregate latest records, 100 for six topics, 10 for lifestyle in the final snapshot, and 100 backup posts. Failure scenarios are separately intercepted regression tests, not real outages. See [Phase D report](phase-d-report.md) for current architecture/results and `.local/phase-d/` for private timestamped evidence. Original Phase B measurements above remain historical, not current service guarantees.
+
+## Phase E detail verification
+
+A separate production-preview browser run made five genuine HTTP 200 requests while navigating homepage-to-detail, refreshing a latest article, and navigating/refreshing a hinted national article. Existing caches serve clicks; cold resolution checks only the validated hinted or publisher-latest feed, with the existing CNN fallback. Service errors now propagate separately from a valid feed missing an article. No full-body endpoint or scraping was added. See [Phase E report](phase-e-report.md) and local `.local/phase-e/live-results-final.json`; intercepted storage/failure tests remain separate from live verification.
