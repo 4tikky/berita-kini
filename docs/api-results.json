@@ -1,0 +1,920 @@
+[
+  {
+    "provider": "primary",
+    "category": "terbaru",
+    "url": "https://berita-indo-api-next.vercel.app/api/cnn-news",
+    "checkedAt": "2026-12-19T12:51:14.090859+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-headers": "Content-Type, Authorization",
+      "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json"
+    },
+    "schema": {
+      "messages": "str",
+      "total": "int",
+      "data": {
+        "type": "array",
+        "sampleItem": {
+          "title": "str",
+          "link": "str",
+          "contentSnippet": "str",
+          "isoDate": "str",
+          "image": {
+            "small": "str",
+            "large": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": 100,
+    "fieldPresence": {
+      "title": 100,
+      "link": 100,
+      "contentSnippet": 100,
+      "isoDate": 100,
+      "image": 100
+    },
+    "sampleDate": "2026-12-19T12:49:02.000Z",
+    "sampleImage": {
+      "small": "https://akcdn.detik.net.id/visual/2026/12/19/artha-graha-network-1797680786714_169.jpeg?w=360&q=90",
+      "large": "https://akcdn.detik.net.id/visual/2026/12/19/artha-graha-network-1797680786714_169.jpeg?w=360&q=100"
+    },
+    "fullContentFields": [],
+    "responseMs": 692
+  },
+  {
+    "provider": "primary",
+    "category": "nasional",
+    "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/nasional",
+    "checkedAt": "2026-12-19T12:51:15.086596+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-headers": "Content-Type, Authorization",
+      "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json"
+    },
+    "schema": {
+      "message": "str",
+      "total": "int",
+      "data": {
+        "type": "array",
+        "sampleItem": {
+          "title": "str",
+          "link": "str",
+          "contentSnippet": "str",
+          "isoDate": "str",
+          "image": {
+            "small": "str",
+            "large": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": 100,
+    "fieldPresence": {
+      "title": 100,
+      "link": 100,
+      "contentSnippet": 100,
+      "isoDate": 100,
+      "image": 100
+    },
+    "sampleDate": "2026-12-19T12:15:43.000Z",
+    "sampleImage": {
+      "small": "https://akcdn.detik.net.id/visual/2026/10/07/mrt-jadi-penggerak-mobilitas-warga-25-ribu-orang-padati-blok-m-setiap-hari-1791367371972_169.jpeg?w=360&q=90",
+      "large": "https://akcdn.detik.net.id/visual/2026/10/07/mrt-jadi-penggerak-mobilitas-warga-25-ribu-orang-padati-blok-m-setiap-hari-1791367371972_169.jpeg?w=360&q=100"
+    },
+    "fullContentFields": [],
+    "responseMs": 438
+  },
+  {
+    "provider": "primary",
+    "category": "internasional",
+    "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/internasional",
+    "checkedAt": "2026-12-19T12:51:15.826753+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-headers": "Content-Type, Authorization",
+      "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json"
+    },
+    "schema": {
+      "message": "str",
+      "total": "int",
+      "data": {
+        "type": "array",
+        "sampleItem": {
+          "title": "str",
+          "link": "str",
+          "contentSnippet": "str",
+          "isoDate": "str",
+          "image": {
+            "small": "str",
+            "large": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": 100,
+    "fieldPresence": {
+      "title": 100,
+      "link": 100,
+      "contentSnippet": 100,
+      "isoDate": 100,
+      "image": 100
+    },
+    "sampleDate": "2026-12-19T11:10:18.000Z",
+    "sampleImage": {
+      "small": "https://akcdn.detik.net.id/visual/2026/11/19/donald-trump-di-ktt-apec-1795062407896_169.jpeg?w=360&q=90",
+      "large": "https://akcdn.detik.net.id/visual/2026/11/19/donald-trump-di-ktt-apec-1795062407896_169.jpeg?w=360&q=100"
+    },
+    "fullContentFields": [],
+    "responseMs": 949
+  },
+  {
+    "provider": "primary",
+    "category": "ekonomi",
+    "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/ekonomi",
+    "checkedAt": "2026-12-19T12:51:17.077176+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-headers": "Content-Type, Authorization",
+      "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json"
+    },
+    "schema": {
+      "message": "str",
+      "total": "int",
+      "data": {
+        "type": "array",
+        "sampleItem": {
+          "title": "str",
+          "link": "str",
+          "contentSnippet": "str",
+          "isoDate": "str",
+          "image": {
+            "small": "str",
+            "large": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": 100,
+    "fieldPresence": {
+      "title": 100,
+      "link": 100,
+      "contentSnippet": 100,
+      "isoDate": 100,
+      "image": 100
+    },
+    "sampleDate": "2026-12-19T12:02:17.000Z",
+    "sampleImage": {
+      "small": "https://akcdn.detik.net.id/visual/2026/12/19/kemenko-perekonomian-1797680479981_169.png?w=360&q=90",
+      "large": "https://akcdn.detik.net.id/visual/2026/12/19/kemenko-perekonomian-1797680479981_169.png?w=360&q=100"
+    },
+    "fullContentFields": [],
+    "responseMs": 492
+  },
+  {
+    "provider": "primary",
+    "category": "olahraga",
+    "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/olahraga",
+    "checkedAt": "2026-12-19T12:51:17.870370+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-headers": "Content-Type, Authorization",
+      "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json"
+    },
+    "schema": {
+      "message": "str",
+      "total": "int",
+      "data": {
+        "type": "array",
+        "sampleItem": {
+          "title": "str",
+          "link": "str",
+          "contentSnippet": "str",
+          "isoDate": "str",
+          "image": {
+            "small": "str",
+            "large": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": 100,
+    "fieldPresence": {
+      "title": 100,
+      "link": 100,
+      "contentSnippet": 100,
+      "isoDate": 100,
+      "image": 100
+    },
+    "sampleDate": "2026-12-19T12:45:08.000Z",
+    "sampleImage": {
+      "small": "https://akcdn.detik.net.id/visual/2026/12/19/megawati-hangestri-pertiwi-1797681867014_169.webp?w=360&q=90",
+      "large": "https://akcdn.detik.net.id/visual/2026/12/19/megawati-hangestri-pertiwi-1797681867014_169.webp?w=360&q=100"
+    },
+    "fullContentFields": [],
+    "responseMs": 449
+  },
+  {
+    "provider": "primary",
+    "category": "teknologi",
+    "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/teknologi",
+    "checkedAt": "2026-12-19T12:51:18.621678+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-headers": "Content-Type, Authorization",
+      "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json"
+    },
+    "schema": {
+      "message": "str",
+      "total": "int",
+      "data": {
+        "type": "array",
+        "sampleItem": {
+          "title": "str",
+          "link": "str",
+          "contentSnippet": "str",
+          "isoDate": "str",
+          "image": {
+            "small": "str",
+            "large": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": 100,
+    "fieldPresence": {
+      "title": 100,
+      "link": 100,
+      "contentSnippet": 100,
+      "isoDate": 100,
+      "image": 100
+    },
+    "sampleDate": "2026-12-19T12:30:26.000Z",
+    "sampleImage": {
+      "small": "https://akcdn.detik.net.id/visual/2024/07/20/microsoft-down-layanan-penerbangan-lumpuh-8_169.jpeg?w=360&q=90",
+      "large": "https://akcdn.detik.net.id/visual/2024/07/20/microsoft-down-layanan-penerbangan-lumpuh-8_169.jpeg?w=360&q=100"
+    },
+    "fullContentFields": [],
+    "responseMs": 506
+  },
+  {
+    "provider": "primary",
+    "category": "hiburan",
+    "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/hiburan",
+    "checkedAt": "2026-12-19T12:51:19.431010+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-headers": "Content-Type, Authorization",
+      "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json"
+    },
+    "schema": {
+      "message": "str",
+      "total": "int",
+      "data": {
+        "type": "array",
+        "sampleItem": {
+          "title": "str",
+          "link": "str",
+          "contentSnippet": "str",
+          "isoDate": "str",
+          "image": {
+            "small": "str",
+            "large": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": 100,
+    "fieldPresence": {
+      "title": 100,
+      "link": 100,
+      "contentSnippet": 100,
+      "isoDate": 100,
+      "image": 100
+    },
+    "sampleDate": "2026-12-19T12:15:19.000Z",
+    "sampleImage": {
+      "small": "https://akcdn.detik.net.id/visual/2026/03/22/army-larut-emosi-menyambut-konser-comeback-bts-1774153277895_169.jpeg?w=360&q=90",
+      "large": "https://akcdn.detik.net.id/visual/2026/03/22/army-larut-emosi-menyambut-konser-comeback-bts-1774153277895_169.jpeg?w=360&q=100"
+    },
+    "fullContentFields": [],
+    "responseMs": 936
+  },
+  {
+    "provider": "primary",
+    "category": "gaya-hidup",
+    "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/gaya-hidup",
+    "checkedAt": "2026-12-19T12:51:20.669403+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-headers": "Content-Type, Authorization",
+      "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json"
+    },
+    "schema": {
+      "message": "str",
+      "total": "int",
+      "data": {
+        "type": "array",
+        "sampleItem": {
+          "title": "str",
+          "link": "str",
+          "contentSnippet": "str",
+          "isoDate": "str",
+          "image": {
+            "small": "str",
+            "large": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": 100,
+    "fieldPresence": {
+      "title": 100,
+      "link": 100,
+      "contentSnippet": 100,
+      "isoDate": 100,
+      "image": 100
+    },
+    "sampleDate": "2026-12-19T12:49:02.000Z",
+    "sampleImage": {
+      "small": "https://akcdn.detik.net.id/visual/2026/12/19/artha-graha-network-1797680786714_169.jpeg?w=360&q=90",
+      "large": "https://akcdn.detik.net.id/visual/2026/12/19/artha-graha-network-1797680786714_169.jpeg?w=360&q=100"
+    },
+    "fullContentFields": [],
+    "responseMs": 716
+  },
+  {
+    "provider": "backup",
+    "category": "terbaru",
+    "url": "https://api-berita-indonesia-iota.vercel.app/cnn/terbaru",
+    "checkedAt": "2026-12-19T12:51:21.687180+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "success": "bool",
+      "message": "NoneType",
+      "data": {
+        "link": "str",
+        "description": "str",
+        "title": "str",
+        "image": "str",
+        "posts": {
+          "type": "array",
+          "sampleItem": {
+            "link": "str",
+            "title": "str",
+            "pubDate": "str",
+            "description": "str",
+            "thumbnail": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": null,
+    "fieldPresence": {
+      "link": 100,
+      "title": 100,
+      "pubDate": 100,
+      "description": 100,
+      "thumbnail": 100
+    },
+    "sampleDate": "2026-12-19T12:50:19.000Z",
+    "sampleImage": "https://akcdn.detik.net.id/visual/2026/04/08/film-dune-part-three-2026-1775634389949_169.png?w=360&q=90",
+    "fullContentFields": [],
+    "responseMs": 12000
+  },
+  {
+    "provider": "backup",
+    "category": "nasional",
+    "url": "https://api-berita-indonesia-iota.vercel.app/cnn/nasional",
+    "checkedAt": "2026-12-19T12:51:33.990823+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "success": "bool",
+      "message": "NoneType",
+      "data": {
+        "link": "str",
+        "description": "str",
+        "title": "str",
+        "image": "str",
+        "posts": {
+          "type": "array",
+          "sampleItem": {
+            "link": "str",
+            "title": "str",
+            "pubDate": "str",
+            "description": "str",
+            "thumbnail": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": null,
+    "fieldPresence": {
+      "link": 100,
+      "title": 100,
+      "pubDate": 100,
+      "description": 100,
+      "thumbnail": 100
+    },
+    "sampleDate": "2026-12-19T12:15:43.000Z",
+    "sampleImage": "https://akcdn.detik.net.id/visual/2026/10/07/mrt-jadi-penggerak-mobilitas-warga-25-ribu-orang-padati-blok-m-setiap-hari-1791367371972_169.jpeg?w=360&q=90",
+    "fullContentFields": [],
+    "responseMs": 236
+  },
+  {
+    "provider": "backup",
+    "category": "internasional",
+    "url": "https://api-berita-indonesia-iota.vercel.app/cnn/internasional",
+    "checkedAt": "2026-12-19T12:51:34.529172+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "success": "bool",
+      "message": "NoneType",
+      "data": {
+        "link": "str",
+        "description": "str",
+        "title": "str",
+        "image": "str",
+        "posts": {
+          "type": "array",
+          "sampleItem": {
+            "link": "str",
+            "title": "str",
+            "pubDate": "str",
+            "description": "str",
+            "thumbnail": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": null,
+    "fieldPresence": {
+      "link": 100,
+      "title": 100,
+      "pubDate": 100,
+      "description": 100,
+      "thumbnail": 100
+    },
+    "sampleDate": "2026-12-19T11:10:18.000Z",
+    "sampleImage": "https://akcdn.detik.net.id/visual/2026/11/19/donald-trump-di-ktt-apec-1795062407896_169.jpeg?w=360&q=90",
+    "fullContentFields": [],
+    "responseMs": 266
+  },
+  {
+    "provider": "backup",
+    "category": "ekonomi",
+    "url": "https://api-berita-indonesia-iota.vercel.app/cnn/ekonomi",
+    "checkedAt": "2026-12-19T12:51:35.097434+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "success": "bool",
+      "message": "NoneType",
+      "data": {
+        "link": "str",
+        "description": "str",
+        "title": "str",
+        "image": "str",
+        "posts": {
+          "type": "array",
+          "sampleItem": {
+            "link": "str",
+            "title": "str",
+            "pubDate": "str",
+            "description": "str",
+            "thumbnail": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": null,
+    "fieldPresence": {
+      "link": 100,
+      "title": 100,
+      "pubDate": 100,
+      "description": 100,
+      "thumbnail": 100
+    },
+    "sampleDate": "2026-12-19T12:02:17.000Z",
+    "sampleImage": "https://akcdn.detik.net.id/visual/2026/12/19/kemenko-perekonomian-1797680479981_169.png?w=360&q=90",
+    "fullContentFields": [],
+    "responseMs": 220
+  },
+  {
+    "provider": "backup",
+    "category": "olahraga",
+    "url": "https://api-berita-indonesia-iota.vercel.app/cnn/olahraga",
+    "checkedAt": "2026-12-19T12:51:35.619585+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "success": "bool",
+      "message": "NoneType",
+      "data": {
+        "link": "str",
+        "description": "str",
+        "title": "str",
+        "image": "str",
+        "posts": {
+          "type": "array",
+          "sampleItem": {
+            "link": "str",
+            "title": "str",
+            "pubDate": "str",
+            "description": "str",
+            "thumbnail": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": null,
+    "fieldPresence": {
+      "link": 100,
+      "title": 100,
+      "pubDate": 100,
+      "description": 100,
+      "thumbnail": 100
+    },
+    "sampleDate": "2026-12-19T12:45:08.000Z",
+    "sampleImage": "https://akcdn.detik.net.id/visual/2026/12/19/megawati-hangestri-pertiwi-1797681867014_169.webp?w=360&q=90",
+    "fullContentFields": [],
+    "responseMs": 479
+  },
+  {
+    "provider": "backup",
+    "category": "teknologi",
+    "url": "https://api-berita-indonesia-iota.vercel.app/cnn/teknologi",
+    "checkedAt": "2026-12-19T12:51:36.401282+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "success": "bool",
+      "message": "NoneType",
+      "data": {
+        "link": "str",
+        "description": "str",
+        "title": "str",
+        "image": "str",
+        "posts": {
+          "type": "array",
+          "sampleItem": {
+            "link": "str",
+            "title": "str",
+            "pubDate": "str",
+            "description": "str",
+            "thumbnail": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": null,
+    "fieldPresence": {
+      "link": 100,
+      "title": 100,
+      "pubDate": 100,
+      "description": 100,
+      "thumbnail": 100
+    },
+    "sampleDate": "2026-12-19T12:30:26.000Z",
+    "sampleImage": "https://akcdn.detik.net.id/visual/2024/07/20/microsoft-down-layanan-penerbangan-lumpuh-8_169.jpeg?w=360&q=90",
+    "fullContentFields": [],
+    "responseMs": 221
+  },
+  {
+    "provider": "backup",
+    "category": "hiburan",
+    "url": "https://api-berita-indonesia-iota.vercel.app/cnn/hiburan",
+    "checkedAt": "2026-12-19T12:51:36.927388+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "success": "bool",
+      "message": "NoneType",
+      "data": {
+        "link": "str",
+        "description": "str",
+        "title": "str",
+        "image": "str",
+        "posts": {
+          "type": "array",
+          "sampleItem": {
+            "link": "str",
+            "title": "str",
+            "pubDate": "str",
+            "description": "str",
+            "thumbnail": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": null,
+    "fieldPresence": {
+      "link": 100,
+      "title": 100,
+      "pubDate": 100,
+      "description": 100,
+      "thumbnail": 100
+    },
+    "sampleDate": "2026-12-19T12:50:19.000Z",
+    "sampleImage": "https://akcdn.detik.net.id/visual/2026/04/08/film-dune-part-three-2026-1775634389949_169.png?w=360&q=90",
+    "fullContentFields": [],
+    "responseMs": 274
+  },
+  {
+    "provider": "backup",
+    "category": "gaya-hidup",
+    "url": "https://api-berita-indonesia-iota.vercel.app/cnn/gayahidup",
+    "checkedAt": "2026-12-19T12:51:37.503944+00:00",
+    "status": 404,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "data": "NoneType",
+      "message": "str",
+      "success": "bool"
+    },
+    "articleCount": 0,
+    "declaredTotal": null,
+    "fieldPresence": {},
+    "sampleDate": null,
+    "sampleImage": null,
+    "fullContentFields": [],
+    "responseSummary": "{'data': None, 'message': 'Not found', 'success': False}",
+    "responseMs": 177
+  },
+  {
+    "provider": "primary-cnbc",
+    "category": "terbaru",
+    "url": "https://berita-indo-api-next.vercel.app/api/cnbc-news",
+    "checkedAt": "2026-12-19T12:51:37.984400+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-headers": "Content-Type, Authorization",
+      "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json"
+    },
+    "schema": {
+      "messages": "str",
+      "total": "int",
+      "data": {
+        "type": "array",
+        "sampleItem": {
+          "title": "str",
+          "link": "str",
+          "contentSnippet": "str",
+          "isoDate": "str",
+          "image": {
+            "small": "str",
+            "large": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": 100,
+    "fieldPresence": {
+      "title": 100,
+      "link": 100,
+      "contentSnippet": 100,
+      "isoDate": 100,
+      "image": 100
+    },
+    "sampleDate": "2026-12-19T12:45:00.000Z",
+    "sampleImage": {
+      "small": "https://awsimages.detik.net.id/visual/2025/09/28/tugu-jogja-foto-usman-hadidetikcom-1759047325594_169.png?w=1200&q=90",
+      "large": "https://awsimages.detik.net.id/visual/2025/09/28/tugu-jogja-foto-usman-hadidetikcom-1759047325594_169.png?w=1200&q=100"
+    },
+    "fullContentFields": [],
+    "responseMs": 816
+  },
+  {
+    "provider": "backup-antara",
+    "category": "terbaru",
+    "url": "https://api-berita-indonesia-iota.vercel.app/antara/terbaru",
+    "checkedAt": "2026-12-19T12:51:39.103169+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "success": "bool",
+      "message": "NoneType",
+      "data": {
+        "link": "str",
+        "image": "str",
+        "description": "str",
+        "title": "str",
+        "posts": {
+          "type": "array",
+          "sampleItem": {
+            "link": "str",
+            "title": "str",
+            "pubDate": "str",
+            "description": "str",
+            "thumbnail": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 50,
+    "declaredTotal": null,
+    "fieldPresence": {
+      "link": 50,
+      "title": 50,
+      "pubDate": 50,
+      "description": 50,
+      "thumbnail": 50
+    },
+    "sampleDate": "2026-12-19T12:47:15.000Z",
+    "sampleImage": "https://img.antaranews.com/cache/800x533/2026/12/19/113830.jpg",
+    "fullContentFields": [],
+    "responseMs": 237
+  },
+  {
+    "provider": "primary",
+    "category": "invalid",
+    "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/not-a-category",
+    "checkedAt": "2026-12-19T12:51:39.645306+00:00",
+    "status": 400,
+    "headers": {
+      "access-control-allow-headers": "Content-Type, Authorization",
+      "access-control-allow-methods": "GET, POST, PUT, DELETE, OPTIONS",
+      "access-control-allow-origin": "*",
+      "content-type": "application/json"
+    },
+    "schema": {
+      "message": "str"
+    },
+    "articleCount": 0,
+    "declaredTotal": null,
+    "fieldPresence": {},
+    "sampleDate": null,
+    "sampleImage": null,
+    "fullContentFields": [],
+    "responseSummary": "{'message': 'Something error'}",
+    "responseMs": 686
+  },
+  {
+    "provider": "backup",
+    "category": "invalid",
+    "url": "https://api-berita-indonesia-iota.vercel.app/cnn/not-a-category",
+    "checkedAt": "2026-12-19T12:51:40.635803+00:00",
+    "status": 404,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "data": "NoneType",
+      "message": "str",
+      "success": "bool"
+    },
+    "articleCount": 0,
+    "declaredTotal": null,
+    "fieldPresence": {},
+    "sampleDate": null,
+    "sampleImage": null,
+    "fullContentFields": [],
+    "responseSummary": "{'data': None, 'message': 'Not found', 'success': False}",
+    "responseMs": 154
+  },
+  {
+    "provider": "backup",
+    "category": "gaya-hidup-corrected",
+    "url": "https://api-berita-indonesia-iota.vercel.app/cnn/gayaHidup",
+    "checkedAt": "2026-12-19T12:58:00.816136+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "success": "bool",
+      "message": "NoneType",
+      "data": {
+        "link": "str",
+        "description": "str",
+        "title": "str",
+        "image": "str",
+        "posts": {
+          "type": "array",
+          "sampleItem": {
+            "link": "str",
+            "title": "str",
+            "pubDate": "str",
+            "description": "str",
+            "thumbnail": "str"
+          }
+        }
+      }
+    },
+    "articleCount": 100,
+    "declaredTotal": null,
+    "fieldPresence": {
+      "link": 100,
+      "title": 100,
+      "pubDate": 100,
+      "description": 100,
+      "thumbnail": 100
+    },
+    "sampleDate": "2026-12-19T12:49:02.000Z",
+    "sampleImage": "https://akcdn.detik.net.id/visual/2026/12/19/artha-graha-network-1797680786714_169.jpeg?w=360&q=90",
+    "fullContentFields": [],
+    "responseMs": 12136
+  },
+  {
+    "provider": "backup",
+    "category": "catalog",
+    "url": "https://api-berita-indonesia-iota.vercel.app/",
+    "checkedAt": "2026-12-19T13:04:42.130626+00:00",
+    "status": 200,
+    "headers": {
+      "access-control-allow-origin": "*",
+      "content-type": "application/json; charset=utf-8"
+    },
+    "schema": {
+      "maintainer": "str",
+      "github": "str",
+      "endpoints": {
+        "type": "array",
+        "sampleItem": {
+          "name": "str",
+          "paths": {
+            "type": "array",
+            "sampleItem": {
+              "name": "str",
+              "path": "str"
+            }
+          }
+        }
+      }
+    },
+    "articleCount": 0,
+    "declaredTotal": null,
+    "fieldPresence": {},
+    "sampleDate": null,
+    "sampleImage": null,
+    "fullContentFields": [],
+    "responseSummary": "{'maintainer': 'R.M Reza', 'github': 'https://github.com/renomureza/api-berita-indonesia', 'endpoints': [{'name': 'antara', 'paths': [{'name': 'terbaru', 'path': '/antara/terbaru/'}, {'name': 'politik', 'path': '/antara/politik/'}, {'name': 'hukum', 'path': '/antara/hukum/'}, {'name': 'ekonomi', 'path': '/antara/ekonomi/'}, {'name': 'bola', 'path':",
+    "responseMs": 459
+  }
+]

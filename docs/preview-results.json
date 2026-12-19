@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-19T13:12:25.835Z",
+  "checks": [
+    "Production preview direct route/refresh/overflow: /",
+    "Production preview direct route/refresh/overflow: /category/gaya-hidup",
+    "Production preview direct route/refresh/overflow: /missing",
+    "Development server denies private reference access (HTTP 403)"
+  ],
+  "images": [
+    {
+      "provider": "primary",
+      "url": "https://akcdn.detik.net.id/visual/2026/12/19/artha-graha-network-1797680786714_169.jpeg?w=360&q=100",
+      "loaded": true
+    },
+    {
+      "provider": "primary-cnbc",
+      "url": "https://awsimages.detik.net.id/visual/2025/09/28/tugu-jogja-foto-usman-hadidetikcom-1759047325594_169.png?w=1200&q=100",
+      "loaded": true
+    }
+  ],
+  "browser": "159.0.4402.55"
+}

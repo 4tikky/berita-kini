@@ -1,2 +1,16 @@
 # Private technical-test and design references; retain locally.
 /references/
+
+/node_modules/
+/dist/
+/coverage/
+/.local/
+/.vercel/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.tsbuildinfo
+/test-results/
+/playwright-report/

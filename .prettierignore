@@ -1,0 +1,7 @@
+references/
+node_modules/
+dist/
+coverage/
+.local/
+package-lock.json
+docs/phase-a-audit.md

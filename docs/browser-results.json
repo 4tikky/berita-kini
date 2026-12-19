@@ -1,0 +1,188 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "checkedAt": "2026-12-19T13:11:05.899Z",
+  "checks": [
+    "Desktop 1440 px: tokens, Inter, nine navigation links, controls, pagination, scrolled header",
+    "Mobile 390 px: no horizontal page overflow",
+    "Reduced motion disables skeleton animation",
+    "Direct route and refresh: /category/nasional",
+    "Direct route and refresh: /category/unknown",
+    "Direct route and refresh: /news/not-valid",
+    "Direct route and refresh: /missing-route",
+    "Keyboard skip link focuses main content",
+    "Real article ID resolves source after direct navigation and refresh",
+    "No uncaught browser page errors"
+  ],
+  "cors": [
+    {
+      "url": "https://berita-indo-api-next.vercel.app/api/cnn-news",
+      "status": 200,
+      "readable": true,
+      "responseMs": 2938,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/nasional",
+      "status": 200,
+      "readable": true,
+      "responseMs": 498,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/internasional",
+      "status": 200,
+      "readable": true,
+      "responseMs": 717,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/ekonomi",
+      "status": 200,
+      "readable": true,
+      "responseMs": 601,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/olahraga",
+      "status": 200,
+      "readable": true,
+      "responseMs": 613,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/teknologi",
+      "status": 200,
+      "readable": true,
+      "responseMs": 900,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/hiburan",
+      "status": 200,
+      "readable": true,
+      "responseMs": 715,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/gaya-hidup",
+      "status": 200,
+      "readable": true,
+      "responseMs": 823,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://api-berita-indonesia-iota.vercel.app/cnn/terbaru",
+      "status": 200,
+      "readable": true,
+      "responseMs": 219,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://api-berita-indonesia-iota.vercel.app/cnn/nasional",
+      "status": 200,
+      "readable": true,
+      "responseMs": 135,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://api-berita-indonesia-iota.vercel.app/cnn/internasional",
+      "status": 200,
+      "readable": true,
+      "responseMs": 239,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://api-berita-indonesia-iota.vercel.app/cnn/ekonomi",
+      "status": 200,
+      "readable": true,
+      "responseMs": 103,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://api-berita-indonesia-iota.vercel.app/cnn/olahraga",
+      "status": 200,
+      "readable": true,
+      "responseMs": 146,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://api-berita-indonesia-iota.vercel.app/cnn/teknologi",
+      "status": 200,
+      "readable": true,
+      "responseMs": 126,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://api-berita-indonesia-iota.vercel.app/cnn/hiburan",
+      "status": 200,
+      "readable": true,
+      "responseMs": 117,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://api-berita-indonesia-iota.vercel.app/cnn/gayahidup",
+      "status": 404,
+      "readable": true,
+      "responseMs": 66,
+      "articleCount": 0,
+      "normalizedCount": null
+    },
+    {
+      "url": "https://berita-indo-api-next.vercel.app/api/cnbc-news",
+      "status": 200,
+      "readable": true,
+      "responseMs": 584,
+      "articleCount": 100,
+      "normalizedCount": 100
+    },
+    {
+      "url": "https://api-berita-indonesia-iota.vercel.app/antara/terbaru",
+      "status": 200,
+      "readable": true,
+      "responseMs": 238,
+      "articleCount": 50,
+      "normalizedCount": null
+    },
+    {
+      "url": "https://berita-indo-api-next.vercel.app/api/cnn-news/not-a-category",
+      "status": 400,
+      "readable": true,
+      "responseMs": 676,
+      "articleCount": 0,
+      "normalizedCount": null
+    },
+    {
+      "url": "https://api-berita-indonesia-iota.vercel.app/cnn/not-a-category",
+      "status": 404,
+      "readable": true,
+      "responseMs": 58,
+      "articleCount": 0,
+      "normalizedCount": null
+    },
+    {
+      "url": "https://api-berita-indonesia-iota.vercel.app/cnn/gayaHidup",
+      "status": 200,
+      "readable": true,
+      "responseMs": 90,
+      "articleCount": 100,
+      "normalizedCount": 100
+    }
+  ],
+  "pageErrors": [],
+  "browser": "159.0.4402.55"
+}

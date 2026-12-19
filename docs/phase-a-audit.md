@@ -91,12 +91,14 @@ The supplied sample combines a hospital-event title/photo with football-related 
 | Heading H4 | 30 / 38 px | Bold |
 | Heading H5 | 28 / 40 px | SemiBold |
 | Heading H6 | 24 / 30 px | SemiBold |
-| Body large | 18 / 28 px | Regular, Medium, SemiBold, Bold |
+| Body large | 18 / 26 px | Regular, Medium, SemiBold, Bold |
 | Body medium | 16 / 24 px | Regular, Medium, SemiBold, Bold |
 | Body small | 14 / 22 px | Regular, Medium |
 | Body extra small | 12 / 20 px | Regular, Medium |
 
 ### Color
+
+Phase B correction: a full-resolution reinspection of `Typography.png` confirmed body-large line height is 26 px. The original Phase A entry of 28 px was a transcription error; the reference file is unchanged.
 
 The primary scale is explicitly printed in `Colors.png`:
 

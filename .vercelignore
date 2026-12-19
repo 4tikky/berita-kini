@@ -1,0 +1,15 @@
+references/
+node_modules/
+dist/
+.local/
+.git/
+docs/
+scripts/verify-api.py
+scripts/browser-smoke.mjs
+scripts/preview-smoke.mjs
+coverage/
+test-results/
+playwright-report/
+.env*
+*.log
+*.tsbuildinfo
