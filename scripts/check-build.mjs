@@ -19,6 +19,10 @@ async function inspect(directory) {
         ),
         `Reference content found: ${file}`,
       );
+      assert(
+        !/ui-fixture=|ILUSTRASI UJI|Menjelajahi Ruang Publik|Pratinjau UI/.test(content),
+        `Development fixture leaked into production: ${file}`,
+      );
     }
   }
 }

@@ -1,155 +1,251 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const base = process.env.SMOKE_BASE_URL ?? 'http://127.0.0.1:5173';
-const results = { base, checkedAt: new Date().toISOString(), checks: [], cors: [], pageErrors: [] };
+const pass = process.env.PHASE_C_PASS ?? 'final';
+const folder = '.local/phase-c';
+await mkdir(folder, { recursive: true });
+const result = {
+  checkedAt: new Date().toISOString(),
+  pass,
+  checks: [],
+  widths: [],
+  metrics: {},
+  api: [],
+  errors: [],
+};
 const browser = await chromium.launch({ channel: 'msedge', headless: true });
-await mkdir('.local', { recursive: true });
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
-  page.on('pageerror', (error) => results.pageErrors.push(error.message));
-  await page.goto(base);
-  await page.getByRole('heading', { name: 'Fondasi Berita Kini', exact: true }).waitFor();
-  await page.evaluate(() => document.fonts.ready);
+  page.on('pageerror', (error) => result.errors.push(error.message));
+  const open = async (suffix = '/') => {
+    await page.goto(base + suffix);
+    await page.locator('.preview-notice').waitFor();
+    await page.getByRole('heading', { name: 'Rekomendasi Untuk Anda', exact: true }).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+  };
+  const cards = () => page.locator('.news-grid .news-card');
+  await open();
+  assert.equal(await cards().count(), 8);
+  assert.equal(
+    await page.getByRole('navigation', { name: 'Navigasi utama' }).getByRole('link').count(),
+    9,
+  );
   assert.equal(
     await page.evaluate(() =>
       getComputedStyle(document.documentElement).getPropertyValue('--primary-500').trim(),
     ),
     '#0099ff',
   );
-  assert(await page.evaluate(() => document.fonts.check('16px "Inter Variable"')));
-  const nav = await page.getByRole('navigation', { name: 'Navigasi utama' }).allTextContents();
-  assert(nav.join(' ').includes('Gaya Hidup'));
-  assert.equal(
-    await page.getByRole('navigation', { name: 'Navigasi utama' }).getByRole('link').count(),
-    9,
+  await page.getByText('Menampilkan 1–8 dari 19 hasil', { exact: true }).waitFor();
+  result.checks.push(
+    'Initial desktop: eight cards, accurate 19-result total, approved color and nine navigation categories',
   );
-  await page.getByRole('button', { name: 'Tombol utama', exact: true }).click();
-  await page.getByText('Tombol dapat digunakan. Tidak ada data yang dikirim.').waitFor();
-  await page.getByLabel('Komentar (contoh komponen)').fill('Uji keyboard');
-  await page.getByText('12/50 · Tidak disimpan atau dikirim.').waitFor();
-  await page.getByRole('button', { name: 'Halaman 3', exact: true }).click();
-  await page.getByText('Menampilkan 17–19 dari 19 hasil').waitFor();
-  await page.evaluate(() => window.scrollTo(0, 500));
+  result.metrics = await page.evaluate(() =>
+    Object.fromEntries(
+      [
+        '.site-header',
+        '.site-container.homepage',
+        '.headline-slide',
+        '.headline-image-link',
+        '.headline-controls',
+        '.popular-section',
+        '.popular-grid',
+        '.recommendations-toolbar',
+        '.news-grid',
+        '.news-card .article-image',
+        '.pagination',
+        '.promotion-placeholder',
+        '.site-footer',
+      ].map((selector) => {
+        const element = document.querySelector(selector);
+        const box = element.getBoundingClientRect();
+        return [selector, { x: box.x, y: box.y + scrollY, width: box.width, height: box.height }];
+      }),
+    ),
+  );
+  await page.screenshot({ path: `${folder}/desktop-${pass}.png`, fullPage: true });
+  const initialLinks = await page.locator('.site-nav').allTextContents();
+  await page.evaluate(() => window.scrollTo(0, 480));
   await page.locator('.site-header.is-scrolled').waitFor();
-  assert.deepEqual(
-    await page.getByRole('navigation', { name: 'Navigasi utama' }).allTextContents(),
-    nav,
+  assert.deepEqual(await page.locator('.site-nav').allTextContents(), initialLinks);
+  await page.screenshot({ path: `${folder}/scrolled-${pass}.png` });
+  result.checks.push('Sticky/scrolled header changes appearance while retaining categories');
+  await page.locator('.headline-carousel').focus();
+  await page.keyboard.press('End');
+  await page
+    .getByRole('button', { name: 'Headline berikutnya', exact: true })
+    .isDisabled()
+    .then((value) => assert(value));
+  await page.getByRole('group', { name: '5 dari 5', exact: true }).waitFor();
+  await page.keyboard.press('ArrowLeft');
+  await page.getByRole('group', { name: '4 dari 5', exact: true }).waitFor();
+  await page.keyboard.press('Home');
+  assert(await page.getByRole('button', { name: 'Headline sebelumnya', exact: true }).isDisabled());
+  await page.getByRole('button', { name: 'Headline berikutnya', exact: true }).click();
+  await page.getByRole('group', { name: '2 dari 5', exact: true }).waitFor();
+  result.checks.push('Headline arrows, Home/End, next/previous and first/last boundaries');
+  await page.getByRole('button', { name: 'Halaman 2', exact: true }).click();
+  await page.getByText('Menampilkan 9–16 dari 19 hasil', { exact: true }).waitFor();
+  const search = page.getByRole('searchbox', { name: 'Cari berita', exact: true });
+  await search.fill('TEKNOLOGI');
+  await page.getByText('Menampilkan 1–1 dari 1 hasil', { exact: true }).waitFor();
+  assert.equal(await cards().count(), 1);
+  await page.screenshot({ path: `${folder}/search-${pass}.png`, fullPage: true });
+  await search.fill('no-such-title');
+  await page.getByText('Tidak ada berita yang cocok dengan pencarian Anda.').waitFor();
+  await page.screenshot({ path: `${folder}/empty-search-${pass}.png`, fullPage: true });
+  await page.getByRole('button', { name: 'Hapus pencarian', exact: true }).click();
+  await page.getByText('Menampilkan 1–8 dari 19 hasil', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Halaman 3', exact: true }).click();
+  await page.getByText('Menampilkan 17–19 dari 19 hasil', { exact: true }).waitFor();
+  assert.equal(await cards().count(), 3);
+  await page.locator('.news-card').first().locator('.image-unavailable').waitFor();
+  assert.equal(await cards().nth(1).locator('time').count(), 0);
+  await cards().nth(1).getByText('CNN Indonesia', { exact: true }).waitFor();
+  await page.screenshot({ path: `${folder}/missing-content-${pass}.png`, fullPage: true });
+  result.checks.push(
+    'Case-insensitive search, clear, page reset, no matches, eight-item pages, last-page bounds, broken/missing images and missing metadata',
   );
-  await page.screenshot({ path: '.local/foundation-scrolled.png' });
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.locator('.site-header:not(.is-scrolled)').waitFor();
-  await page.screenshot({ path: '.local/foundation-desktop.png', fullPage: true });
-  results.checks.push(
-    'Desktop 1440 px: tokens, Inter, nine navigation links, controls, pagination, scrolled header',
+  const articleLink = cards().last().locator('h3 a');
+  const articlePath = await articleLink.getAttribute('href');
+  await articleLink.click();
+  assert(new URL(page.url()).pathname === articlePath);
+  await page.getByRole('heading', { name: 'Fondasi detail berita' }).waitFor();
+  await page.reload();
+  await page
+    .getByText('Artikel uji antarmuka. Fixture ini tidak mewakili artikel atau sumber berita asli.')
+    .waitFor();
+  result.checks.push(
+    'Article links use durable IDs and existing placeholder supports cold refresh',
+  );
+  for (const count of [0, 1, 2]) {
+    await open(`/?count=${count}`);
+    if (!count) await page.getByText('Belum ada headline untuk ditampilkan.').waitFor();
+    assert.equal(
+      await page.getByRole('button', { name: 'Headline berikutnya', exact: true }).count(),
+      count > 1 ? 1 : 0,
+    );
+    if (count) await page.getByRole('group', { name: `1 dari ${count}`, exact: true }).waitFor();
+  }
+  result.checks.push('Zero, one and two headline slides use actual counts and no phantom controls');
+  for (const state of ['loading', 'error', 'empty']) {
+    await open(`/?state=${state}`);
+    if (state === 'loading')
+      await page.getByRole('status', { name: 'Memuat berita', exact: true }).first().waitFor();
+    if (state === 'error') await page.getByRole('alert').waitFor();
+    if (state === 'empty') await page.getByText('Belum ada headline untuk ditampilkan.').waitFor();
+  }
+  result.checks.push('Reusable loading/error/empty collection states');
+  for (const width of [1440, 1280, 1024, 768, 390, 360]) {
+    await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
+    await open();
+    assert(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      `Overflow at ${width}`,
+    );
+    assert(
+      await page
+        .locator('.homepage')
+        .evaluate((element) => element.getBoundingClientRect().left >= 16),
+    );
+    const columns = await page
+      .locator('.news-grid')
+      .evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length);
+    assert.equal(columns, width >= 1100 ? 4 : width >= 480 ? 2 : 1);
+    await page.screenshot({ path: `${folder}/width-${width}-${pass}.png`, fullPage: true });
+    result.widths.push({ width, columns, overflow: false });
+  }
+  result.checks.push(
+    'All requested viewport widths: 1440/1280/1024/768/390/360 with expected grids and no page overflow',
   );
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(base);
-  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  assert(
-    await page
-      .locator('.site-container')
-      .first()
-      .evaluate((element) => element.getBoundingClientRect().left >= 16),
+  await open();
+  await page.getByRole('button', { name: 'Buka navigasi', exact: true }).click();
+  assert.equal(await page.locator('.site-nav a:visible').count(), 9);
+  await page.screenshot({ path: `${folder}/mobile-menu-${pass}.png` });
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.site-nav a:visible').count(), 0);
+  assert.equal(
+    await page.evaluate(() => document.activeElement?.getAttribute('aria-label')),
+    'Buka navigasi',
   );
-  await page.screenshot({ path: '.local/foundation-mobile.png', fullPage: true });
-  results.checks.push('Mobile 390 px: no horizontal page overflow');
+  await page.getByRole('button', { name: 'Buka navigasi', exact: true }).click();
+  await page
+    .getByRole('navigation', { name: 'Navigasi utama' })
+    .getByRole('link', { name: 'Nasional', exact: true })
+    .click();
+  await page.getByRole('heading', { name: 'Nasional', exact: true }).waitFor();
+  assert.equal(await page.locator('.site-nav a:visible').count(), 0);
+  result.checks.push(
+    'Mobile disclosure: nine links, Escape returns focus, route selection closes menu',
+  );
+  await open();
+  await page.keyboard.press('Tab');
+  assert.equal(
+    await page.evaluate(() => document.activeElement?.textContent.trim()),
+    'Lewati ke konten',
+  );
+  await page.keyboard.press('Enter');
+  assert.equal(await page.evaluate(() => document.activeElement?.id), 'main-content');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(
     await page
-      .locator('.skeleton')
-      .first()
-      .evaluate((element) => getComputedStyle(element).animationName),
-    'none',
+      .locator('.site-header')
+      .evaluate((element) => getComputedStyle(element).transitionDuration),
+    '0s',
   );
-  results.checks.push('Reduced motion disables skeleton animation');
-  for (const [route, heading] of [
-    ['/category/nasional', 'Nasional'],
-    ['/category/unknown', 'Halaman tidak ditemukan'],
-    ['/news/not-valid', 'Halaman tidak ditemukan'],
-    ['/missing-route', 'Halaman tidak ditemukan'],
-  ]) {
-    await page.goto(base + route);
-    await page.getByRole('heading', { name: heading, exact: true }).waitFor();
-    await page.reload();
-    await page.getByRole('heading', { name: heading, exact: true }).waitFor();
-    results.checks.push(`Direct route and refresh: ${route}`);
-  }
-  await page.goto(base);
-  await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Lewati ke konten');
-  await page.keyboard.press('Enter');
-  assert.equal(await page.evaluate(() => document.activeElement?.id), 'main-content');
-  results.checks.push('Keyboard skip link focuses main content');
-
-  const endpoints = JSON.parse(await readFile('docs/api-results.json', 'utf8'));
-  let firstId;
-  for (const endpoint of endpoints.filter((entry) => entry.category !== 'catalog')) {
-    const result = await page.evaluate(async ({ url, provider, category }) => {
-      const start = performance.now();
-      try {
-        const response = await fetch(url, {
-          signal: AbortSignal.timeout(15000),
-          credentials: 'omit',
-        });
-        const payload = await response.json();
-        const items = Array.isArray(payload.data) ? payload.data : (payload.data?.posts ?? []);
-        let normalizedCount = null;
-        let id = null;
-        if (response.ok && !provider.includes('antara')) {
-          const { adaptPrimary, adaptBackup } = await import('/src/services/adapters.ts');
-          const adapter = provider.startsWith('primary') ? adaptPrimary : adaptBackup;
-          const articles = adapter(
-            payload,
-            provider.includes('cnbc') ? 'cnbc' : 'cnn',
-            category === 'gaya-hidup-corrected' ? 'gaya-hidup' : category,
-          );
-          normalizedCount = articles.length;
-          id = articles[0]?.id ?? null;
-        }
+  result.checks.push('Keyboard skip link and reduced-motion preference');
+  const email = page.getByRole('textbox', { name: 'Berlangganan Berita Terbaru', exact: true });
+  await email.fill('not-valid');
+  await page.getByRole('button', { name: 'Periksa email langganan', exact: true }).click();
+  await page.getByText('Masukkan alamat email yang valid.', { exact: true }).waitFor();
+  assert.equal(await email.getAttribute('aria-invalid'), 'true');
+  await email.fill('person@example.com');
+  await page.getByRole('button', { name: 'Periksa email langganan', exact: true }).click();
+  await page
+    .getByText(
+      'Email valid. Ini hanya demonstrasi; tidak ada langganan yang dibuat atau data yang dikirim.',
+    )
+    .waitFor();
+  assert.equal(await page.locator('.social-list a').count(), 0);
+  assert.equal(await page.locator('.footer-help a').count(), 0);
+  assert.equal(await page.locator('.promotion-indicators button').count(), 0);
+  result.checks.push(
+    'Newsletter validates honestly; pending social/help URLs and missing promotion slides create no misleading links/controls',
+  );
+  if (process.env.VERIFY_API === '1') {
+    for (const publisher of ['cnn', 'cnbc']) {
+      const api = await page.evaluate(async (publisher) => {
+        const { fetchNewsFeed } = await import('/src/services/news.ts');
+        const feed = await fetchNewsFeed('terbaru', publisher);
         return {
-          url,
-          status: response.status,
-          readable: true,
-          responseMs: Math.round(performance.now() - start),
-          articleCount: items.length,
-          normalizedCount,
-          id,
+          publisher,
+          provider: feed.provider,
+          articleCount: feed.articles.length,
+          usedFallback: feed.usedFallback,
         };
-      } catch (error) {
-        return {
-          url,
-          readable: false,
-          responseMs: Math.round(performance.now() - start),
-          error: String(error),
-        };
-      }
-    }, endpoint);
-    firstId ??= result.id;
-    delete result.id;
-    results.cors.push(result);
-    console.log('Browser fetch', result.status ?? 'FAILED', result.url);
+      }, publisher);
+      assert(api.articleCount > 0);
+      result.api.push(api);
+    }
+    result.checks.push(
+      'Existing CNN/CNBC service remains browser-fetchable and normalizes real API payloads',
+    );
   }
-  if (firstId) {
-    await page.goto(`${base}/news/${firstId}`);
-    await page.getByRole('heading', { name: 'Fondasi detail berita' }).waitFor();
-    await page.reload();
-    await page.getByRole('link', { name: /Buka artikel di sumber asli/ }).waitFor();
-    results.checks.push('Real article ID resolves source after direct navigation and refresh');
-  }
-  assert.equal(results.pageErrors.length, 0);
-  results.checks.push('No uncaught browser page errors');
-  results.browser = browser.version();
+  assert.equal(result.errors.length, 0);
+  result.checks.push('No uncaught browser errors');
+  result.browser = browser.version();
 } finally {
-  await writeFile('docs/browser-results.json', JSON.stringify(results, null, 2) + '\n');
+  await writeFile(`${folder}/results-${pass}.json`, JSON.stringify(result, null, 2) + '\n');
   await browser.close();
 }
 console.log(
   JSON.stringify({
-    checks: results.checks.length,
-    cors: results.cors.length,
-    failures: results.cors.filter((entry) => !entry.readable).length,
-    browser: results.browser,
+    checks: result.checks.length,
+    widths: result.widths,
+    browser: result.browser,
+    api: result.api,
   }),
 );

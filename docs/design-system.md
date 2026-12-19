@@ -77,3 +77,13 @@ No unrelated checkbox, radio, table, modal or rich-text editor library was built
 | News photographs                      | Future runtime URLs supplied by the news APIs                                                                                           | Publisher rights remain with their owners; retain source links and review terms before public release |
 
 The font's Latin subset covers Indonesian text. Unsupported scripts use the system fallback; add further Inter subsets only if content requires them. Icons are from the referenced library, but exact original glyph IDs/version cannot be confirmed without Figma metadata. `references/component/Logo.png` is the unrelated East Java portal brand and is never imported. No page screenshot, project cover, or cropped article image is an application asset.
+
+## Phase C homepage application
+
+The Phase B component preview has been replaced by the homepage. `homepage.css` applies raster-informed desktop geometry: 106 px header, 72 px desktop top inset, 637:418 headline image ratio, four 276:198 card slots with 64 px desktop gaps, and a 1296:408 promotion slot at the 1440 px viewport. These are raster measurements or close layout estimates, not verified Figma properties. The headline's 36/47 px size/line-height is a component estimate from the export; the printed type scale remains unchanged. Cards use the printed 18/26 scale.
+
+Mobile/tablet decisions are implementation assumptions: disclosure navigation below 1100 px; two recommendation columns from 480–1099 px and one below 480 px; headline stacks below 768 px; popular items stack below 1100 px; footer becomes two columns, then full-width branding/newsletter on phones. Header heights are 88 px below 1100 and 80 px below 480. Footer navigation gaps are tighter to accommodate the nine approved links within the reference's overall proportions.
+
+The blue header retains dark text for contrast, adds an active underline and a dark focus ring. Pending social destinations are noninteractive labeled icons; help destinations are text marked unavailable. The newsletter explicitly describes its local-only demonstration. Brand symbol and campaign artwork remain replaceable, identified placeholders. The campaign placeholder uses existing success tokens and is not a recreation of official artwork.
+
+Development fixtures contain only original non-news copy and generated vector test scenes, isolated in `src/dev/`. Their synthetic dates, publisher fields and URLs exercise the required model without claiming genuine attribution. No private Figma image is imported or copied. Fixture text/artwork is asserted absent from the production bundle; see the Phase C report for visual measurements and screenshot paths.

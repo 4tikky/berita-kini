@@ -21,6 +21,7 @@ export function NewsPage() {
   const { id } = useParams();
   const identity = id ? decodeArticleId(id) : null;
   if (!identity) return <NotFoundPage />;
+  const isFixture = import.meta.env.DEV && identity.sourceUrl.includes('ui-fixture=');
   return (
     <Container className="foundation-page space-y-6">
       <p className="eyebrow">Rute artikel · Phase B</p>
@@ -29,9 +30,15 @@ export function NewsPage() {
         Identitas sumber tersedia langsung dari URL. Pengambilan artikel dan halaman detail menunggu
         fase berikutnya.
       </p>
-      <a href={identity.sourceUrl} target="_blank" rel="noopener noreferrer">
-        Buka artikel di sumber asli <i className="bi bi-arrow-up-right" aria-hidden="true" />
-      </a>
+      {isFixture ? (
+        <p role="status">
+          Artikel uji antarmuka. Fixture ini tidak mewakili artikel atau sumber berita asli.
+        </p>
+      ) : (
+        <a href={identity.sourceUrl} target="_blank" rel="noopener noreferrer">
+          Buka artikel di sumber asli <i className="bi bi-arrow-up-right" aria-hidden="true" />
+        </a>
+      )}
       <p className="muted">Tidak ada isi artikel yang dibuat atau ditambahkan.</p>
     </Container>
   );

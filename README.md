@@ -1,6 +1,6 @@
 # Berita Kini
 
-React frontend foundation for the supplied Indonesian news technical test. **Phase B only:** the homepage currently previews reusable components; category and article routes are development placeholders. Full homepage/detail layouts and user-facing feed integration await approval of [the Phase B report](docs/phase-b-report.md).
+Responsive Berita Kini homepage for the supplied Indonesian news technical test. **Phase C:** the homepage layout and interactions are complete; category and article routes retain their earlier placeholders. Full production feed aggregation, category integration, article detail and deployment await review of [the Phase C report](docs/phase-c-report.md).
 
 ## Local development
 
@@ -11,30 +11,32 @@ npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. The app is initialized directly in this repository.
+Open `http://127.0.0.1:5173`. Development shows an explicitly labeled homepage fixture preview with original test copy and vector illustrations. These are not live news records. `?count=0`, `?count=1`, `?count=2` and `?state=loading|error|empty` expose boundary/state previews. The lazy development import is removed from the production bundle. Production honestly shows the empty-data homepage until Phase D connects verified services; it never falls back to fixtures. The app is initialized directly in this repository.
 
-| Command                                   | Purpose                                                                                              |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `npm run dev`                             | Vite development server on port 5173                                                                 |
-| `npm run typecheck`                       | Strict TypeScript application and configuration checks                                               |
-| `npm run lint`                            | ESLint, zero warnings                                                                                |
-| `npm run format` / `npm run format:check` | Write/check Prettier formatting                                                                      |
-| `npm test` / `npm run test:watch`         | Vitest utilities, adapters, request errors and fallback tests                                        |
-| `npm run build`                           | Type check, static production build and build privacy assertion                                      |
-| `npm run preview`                         | Production bundle preview on port 4173                                                               |
-| `npm run test:browser`                    | Edge smoke and real API CORS checks; requires a running dev server and installed Microsoft Edge      |
-| `npm run test:preview`                    | Production-preview routes, reference privacy and two image loads; requires dev and preview servers   |
-| `npm run verify:api`                      | Sequential Python HTTP audit; requires internet and local `references/` for ignored payload evidence |
+| Command                                   | Purpose                                                                                               |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `npm run dev`                             | Vite development server on port 5173                                                                  |
+| `npm run typecheck`                       | Strict TypeScript application and configuration checks                                                |
+| `npm run lint`                            | ESLint, zero warnings                                                                                 |
+| `npm run format` / `npm run format:check` | Write/check Prettier formatting                                                                       |
+| `npm test` / `npm run test:watch`         | Vitest utilities, adapters, request errors and fallback tests                                         |
+| `npm run build`                           | Type check, static production build and build privacy assertion                                       |
+| `npm run preview`                         | Production bundle preview on port 4173                                                                |
+| `npm run test:browser`                    | Homepage interactions, six responsive widths and screenshots in installed Edge; requires dev server   |
+| `npm run test:preview`                    | Production routes/refresh, no fixture leakage and reference privacy; requires dev and preview servers |
+| `npm run verify:api`                      | Sequential Python HTTP audit; requires internet and local `references/` for ignored payload evidence  |
 
-The browser command uses Playwright with installed Edge rather than downloading a browser. It records `docs/browser-results.json`; screenshots remain in ignored `.local/`. API verification records `docs/api-results.json`. These commands make a small batch of live requests, so run them deliberately rather than in a frequent watch loop. Browser smoke relies on Vite source imports to test adapters, and is not a production-preview runner.
+The browser command uses Playwright with installed Edge rather than downloading a browser. Phase C results and screenshots are under ignored `.local/phase-c/`; the earlier JSON files in `docs/` remain historical Phase B evidence. Set `VERIFY_API=1` for two real CNN/CNBC browser service checks, or run `npm run verify:api` for the full sequential HTTP audit. Neither command connects fixture data to production. API checks make live requests, so run them deliberately rather than in a watch loop.
 
 ## Architecture
 
 - `src/app/`: React Router and TanStack Query providers.
 - `src/components/ui/`: buttons, fields, pagination, section heading, loading/error/empty states.
-- `src/components/layout/`: container and shared placeholder route shell.
-- `src/components/news/`: article metadata primitive.
-- `src/pages/`: foundation preview and route placeholders.
+- `src/components/layout/`: shared header/mobile navigation, footer/newsletter demo, brand placeholder and route shell.
+- `src/components/news/`: headline/promotion carousels, ranked items, cards, reserved images, metadata and searchable/paginated recommendations.
+- `src/pages/`: production-neutral homepage presentation, development switch and deferred route placeholders.
+- `src/dev/`: original deterministic test content/artwork; excluded from the production import graph.
+- `src/hooks/`: bounded keyboard carousel state.
 - `src/constants/`, `src/types/`: approved categories and normalized news types.
 - `src/services/`: separate response adapters, bounded HTTP requests, verified feed endpoints and query options.
 - `src/utils/`: reversible article identity, URL/date normalization, deduplication and eight-item pagination.
@@ -55,6 +57,6 @@ Berita Kini brand artwork and the Malang Mbois banner remain pending. Developmen
 
 ## Static deployment and privacy
 
-`vercel.json` builds `dist/` and rewrites application paths to `index.html` for direct navigation/refresh. Static assets retain their file paths. No deployment was performed in Phase B. Check the eventual hosted URL and refresh behavior before delivery.
+`vercel.json` builds `dist/` and rewrites application paths to `index.html` for direct navigation/refresh. Static assets retain their file paths. No deployment was performed in Phase B or C. Check the eventual hosted URL and refresh behavior before delivery.
 
 `references/` is private local evidence: ignored by Git, denied by the Vite file server, excluded from Vercel uploads and absent from `dist/`. It is not needed to install/build the app. Never force-add this directory. Dependencies, environment files, `.local/`, `.vercel/`, coverage and build output are also ignored. Public builds retain required asset license notices.

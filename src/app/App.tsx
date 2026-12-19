@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { RouteShell } from '../components/layout/RouteShell';
-import { FoundationPage } from '../pages/FoundationPage';
+import { HomePage } from '../pages/HomePage';
 import { CategoryPage, NewsPage, NotFoundPage } from '../pages/RoutePlaceholders';
 
 const queryClient = new QueryClient({
@@ -14,7 +14,7 @@ export function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<RouteShell />}>
-            <Route index element={<FoundationPage />} />
+            <Route index element={<HomePage />} />
             <Route path="category/:category" element={<CategoryPage />} />
             <Route path="news/:id" element={<NewsPage />} />
             <Route path="*" element={<NotFoundPage />} />
