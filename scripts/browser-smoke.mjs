@@ -20,7 +20,9 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   page.on('pageerror', (error) => result.errors.push(error.message));
   const open = async (suffix = '/') => {
-    await page.goto(base + suffix);
+    const target = new URL(suffix, base);
+    target.searchParams.set('fixture', '1');
+    await page.goto(target.href);
     await page.locator('.preview-notice').waitFor();
     await page.getByRole('heading', { name: 'Rekomendasi Untuk Anda', exact: true }).waitFor();
     await page.evaluate(() => document.fonts.ready);

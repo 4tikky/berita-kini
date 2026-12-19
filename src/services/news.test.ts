@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ApiError, requestJson } from './http';
 import { fetchNewsFeed, newsFeedOptions } from './news';
+import { CATEGORIES, PRIMARY_CNN_PATHS, BACKUP_CNN_PATHS } from '../constants/categories';
+import { QueryClient, QueryObserver } from '@tanstack/react-query';
 
 vi.mock('./http', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./http')>()),
@@ -9,6 +11,38 @@ vi.mock('./http', async (importOriginal) => ({
 afterEach(() => vi.resetAllMocks());
 
 describe('verified feed capabilities and fallback', () => {
+  it.each(CATEGORIES)('preserves both verified CNN paths for $slug', async ({ slug }) => {
+    vi.mocked(requestJson).mockResolvedValueOnce({ data: [] });
+    await fetchNewsFeed(slug);
+    expect(vi.mocked(requestJson).mock.calls[0]?.[0]).toBe(
+      'https://berita-indo-api-next.vercel.app' + PRIMARY_CNN_PATHS[slug],
+    );
+    vi.mocked(requestJson)
+      .mockRejectedValueOnce(new ApiError('http', 'Unavailable', 503))
+      .mockResolvedValueOnce({ success: true, data: { posts: [] } });
+    await fetchNewsFeed(slug);
+    expect(vi.mocked(requestJson).mock.calls[2]?.[0]).toBe(
+      'https://api-berita-indonesia-iota.vercel.app' + BACKUP_CNN_PATHS[slug],
+    );
+  });
+  it('keeps successful cache after a failed background fetch and recovers with one explicit retry', async () => {
+    const client = new QueryClient();
+    const options = newsFeedOptions('terbaru', 'cnbc');
+    vi.mocked(requestJson).mockResolvedValueOnce({ data: [] });
+    const data = await client.fetchQuery(options);
+    const observer = new QueryObserver(client, options);
+    const unsubscribe = observer.subscribe(() => {});
+    vi.mocked(requestJson).mockRejectedValueOnce(new ApiError('http', 'Rate limited', 429));
+    await observer.refetch();
+    expect(observer.getCurrentResult()).toMatchObject({ data, isError: true, isFetching: false });
+    expect(requestJson).toHaveBeenCalledTimes(2);
+    vi.mocked(requestJson).mockResolvedValueOnce({ data: [] });
+    await observer.refetch();
+    expect(observer.getCurrentResult()).toMatchObject({ isSuccess: true, isError: false });
+    expect(requestJson).toHaveBeenCalledTimes(3);
+    unsubscribe();
+    client.clear();
+  });
   it('falls back to the case-sensitive backup route on transient failure', async () => {
     vi.mocked(requestJson)
       .mockRejectedValueOnce(new ApiError('timeout', 'Timeout'))

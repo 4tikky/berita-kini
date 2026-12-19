@@ -1,4 +1,5 @@
 import type { NewsArticle } from '../types/news';
+import type { ReactNode } from 'react';
 import { Container } from '../components/layout/Container';
 import { HeadlineCarousel } from '../components/news/HeadlineCarousel';
 import { RankedNewsItem } from '../components/news/RankedNewsItem';
@@ -10,6 +11,9 @@ import { EmptyState, ErrorState, LoadingSkeleton } from '../components/ui/States
 
 export interface HomepageViewProps {
   articles: readonly NewsArticle[];
+  headlineArticles?: readonly NewsArticle[];
+  editorialArticles?: readonly NewsArticle[];
+  availability?: ReactNode;
   status?: 'ready' | 'empty' | 'loading' | 'error';
   errorMessage?: string;
   onRetry?: () => void;
@@ -18,6 +22,9 @@ export interface HomepageViewProps {
 
 export function HomepageView({
   articles,
+  headlineArticles = articles,
+  editorialArticles = articles.slice(0, 3),
+  availability,
   status = 'ready',
   errorMessage = 'Layanan berita tidak dapat dihubungi.',
   onRetry,
@@ -26,6 +33,7 @@ export function HomepageView({
   const visible = status === 'ready' ? articles : [];
   return (
     <Container className="homepage">
+      {availability}
       <div className="headline-section">
         {status === 'loading' ? (
           <>
@@ -40,7 +48,7 @@ export function HomepageView({
             <ErrorState message={errorMessage} onRetry={onRetry} />
           </>
         ) : (
-          <HeadlineCarousel articles={visible} />
+          <HeadlineCarousel articles={status === 'ready' ? headlineArticles : []} />
         )}
       </div>
       <section className="popular-section" aria-labelledby="popular-heading">
@@ -56,7 +64,7 @@ export function HomepageView({
           </div>
         ) : visible.length ? (
           <div className="popular-grid">
-            {visible.slice(0, 3).map((article, index) => (
+            {editorialArticles.map((article, index) => (
               <RankedNewsItem key={article.id} article={article} rank={index + 1} />
             ))}
           </div>

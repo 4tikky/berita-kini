@@ -1,6 +1,6 @@
 # Berita Kini
 
-Responsive Berita Kini homepage for the supplied Indonesian news technical test. **Phase C:** the homepage layout and interactions are complete; category and article routes retain their earlier placeholders. Full production feed aggregation, category integration, article detail and deployment await review of [the Phase C report](docs/phase-c-report.md).
+Responsive Indonesian news portal for the supplied technical test. **Phase D:** the homepage and all eight categories use live CNN/CNBC feeds with search, pagination and independent failure recovery. See [the Phase D report](docs/phase-d-report.md). Complete article detail and deployment await review.
 
 ## Local development
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. Development shows an explicitly labeled homepage fixture preview with original test copy and vector illustrations. These are not live news records. `?count=0`, `?count=1`, `?count=2` and `?state=loading|error|empty` expose boundary/state previews. The lazy development import is removed from the production bundle. Production honestly shows the empty-data homepage until Phase D connects verified services; it never falls back to fixtures. The app is initialized directly in this repository.
+Open `http://127.0.0.1:5173`. Both development and production use live API data by default. No fixture is substituted after a failure. Explicit development-only `?fixture=1` opens the labeled deterministic preview; combine it with `count=0|1|2` or `state=loading|error|empty`. Fixture imports are stripped from production, where those controls cannot activate test content. Search uses `q` and pagination uses `page` URL parameters. The app lives directly in this repository.
 
 | Command                                   | Purpose                                                                                               |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------- |
@@ -26,7 +26,16 @@ Open `http://127.0.0.1:5173`. Development shows an explicitly labeled homepage f
 | `npm run test:preview`                    | Production routes/refresh, no fixture leakage and reference privacy; requires dev and preview servers |
 | `npm run verify:api`                      | Sequential Python HTTP audit; requires internet and local `references/` for ignored payload evidence  |
 
-The browser command uses Playwright with installed Edge rather than downloading a browser. Phase C results and screenshots are under ignored `.local/phase-c/`; the earlier JSON files in `docs/` remain historical Phase B evidence. Set `VERIFY_API=1` for two real CNN/CNBC browser service checks, or run `npm run verify:api` for the full sequential HTTP audit. Neither command connects fixture data to production. API checks make live requests, so run them deliberately rather than in a watch loop.
+Browser checks use Playwright with installed Edge. `test:browser` preserves the Phase C fixture/visual checks and adds intercepted Phase D failure scenarios. `test:preview` checks production with intercepted data; these are deterministic regression tests, **not live API checks**. Evidence stays under ignored `.local/phase-c/` and `.local/phase-d/`. To deliberately run the separate limited real-network check against a built preview, use PowerShell:
+
+```powershell
+$env:LIVE_API='1'
+$env:SMOKE_BASE_URL='http://127.0.0.1:4173'
+node scripts/live-smoke.mjs
+Remove-Item Env:LIVE_API, Env:SMOKE_BASE_URL
+```
+
+It checks the two latest publishers, seven CNN topic feeds and one backup lifestyle URL. It stores only counts/statuses and screenshots locally, not raw API payloads. `npm run verify:api` remains the historical, broader Phase B HTTP audit.
 
 ## Architecture
 
@@ -34,18 +43,20 @@ The browser command uses Playwright with installed Edge rather than downloading 
 - `src/components/ui/`: buttons, fields, pagination, section heading, loading/error/empty states.
 - `src/components/layout/`: shared header/mobile navigation, footer/newsletter demo, brand placeholder and route shell.
 - `src/components/news/`: headline/promotion carousels, ranked items, cards, reserved images, metadata and searchable/paginated recommendations.
-- `src/pages/`: production-neutral homepage presentation, development switch and deferred route placeholders.
+- `src/pages/`: live homepage orchestration, separate presentation, reusable category page and deferred article route.
 - `src/dev/`: original deterministic test content/artwork; excluded from the production import graph.
-- `src/hooks/`: bounded keyboard carousel state.
+- `src/hooks/`: independent concurrent feed queries and bounded keyboard carousel state.
 - `src/constants/`, `src/types/`: approved categories and normalized news types.
-- `src/services/`: separate response adapters, bounded HTTP requests, verified feed endpoints and query options.
-- `src/utils/`: reversible article identity, URL/date normalization, deduplication and eight-item pagination.
+- `src/services/`: separate response adapters, bounded HTTP requests, verified feed endpoints/query options and bounded cached article lookup.
+- `src/utils/`: reversible article identity, URL/date normalization, deterministic aggregation/editorial selection and eight-item pagination.
 - `src/styles/`: printed reference tokens, estimated layout values and base/component styles.
 - `src/assets/fonts/`: self-hosted Inter Latin variable font.
 - `public/assets/licenses/`: Inter and Bootstrap Icons license notices.
 - `scripts/`: API audit, browser smoke and build privacy checks.
 
-Routes: `/`, `/category/:category`, `/news/:id`, and catch-all. Unknown categories and malformed IDs render the not-found placeholder. Article IDs encode the publisher and canonical source URL, so direct navigation does not need location state. A later phase must resolve the ID against real feed data and show a source link/unavailable state if the story is no longer in an RSS feed; no permanent full-text API has been verified.
+Routes: `/`, `/category/:category`, `/news/:id`, and catch-all. Terbaru shares CNN/CNBC latest caches with the homepage; other categories fetch only their verified CNN topic feed. Unknown categories and malformed IDs show 404. Queries have five-minute freshness, 30-minute in-memory retention and no automatic retries/focus refetch. Navigation cancels unobserved pending requests; cached successful data remains during failed background updates.
+
+Article IDs encode the publisher and canonical source URL. Cards navigate to the deferred-detail route with a validated source link and cached title when available. `lookupArticle` is prepared for Phase E: search all cached feeds, then at most one publisher-latest query. Finite RSS retention means older/cold topic articles may be unavailable even when their source URL is valid. No full text is fabricated or scraped.
 
 ## Data and design evidence
 
@@ -57,6 +68,6 @@ Berita Kini brand artwork and the Malang Mbois banner remain pending. Developmen
 
 ## Static deployment and privacy
 
-`vercel.json` builds `dist/` and rewrites application paths to `index.html` for direct navigation/refresh. Static assets retain their file paths. No deployment was performed in Phase B or C. Check the eventual hosted URL and refresh behavior before delivery.
+`vercel.json` builds `dist/` and rewrites application paths to `index.html` for direct navigation/refresh. Static assets retain their file paths. No deployment has been performed through Phase D. Check the eventual hosted URL and refresh behavior before delivery.
 
 `references/` is private local evidence: ignored by Git, denied by the Vite file server, excluded from Vercel uploads and absent from `dist/`. It is not needed to install/build the app. Never force-add this directory. Dependencies, environment files, `.local/`, `.vercel/`, coverage and build output are also ignored. Public builds retain required asset license notices.

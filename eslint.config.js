@@ -19,7 +19,7 @@ export default tseslint.config(
   },
   { files: ['*.js', '*.mjs', 'scripts/*.mjs'], languageOptions: { globals: globals.node } },
   {
-    files: ['scripts/browser-smoke.mjs', 'scripts/preview-smoke.mjs'],
+    files: ['scripts/browser-smoke.mjs', 'scripts/preview-smoke.mjs', 'scripts/live-smoke.mjs'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 );

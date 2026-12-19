@@ -936,3 +936,76 @@
     height: 56px;
   }
 }
+
+/* Phase D: live-source status and category layouts derived from the approved homepage. */
+@layer components {
+  .feed-availability {
+    margin-bottom: 32px;
+    padding: 16px 20px;
+    border: 1px solid var(--dark-100);
+    border-radius: 8px;
+    font-size: var(--text-body-sm);
+    line-height: var(--leading-body-sm);
+    color: var(--dark-600);
+    overflow-wrap: anywhere;
+  }
+  .source-disclosure {
+    margin-bottom: 8px;
+  }
+  .provider-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+  }
+  .provider-status .button {
+    min-height: 44px;
+  }
+  .headline-publisher {
+    font-size: var(--text-body-sm);
+    color: var(--primary-900);
+    margin-bottom: 8px;
+  }
+  .article-metadata {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .article-metadata > span {
+    color: var(--dark-500);
+  }
+  .news-card .article-metadata {
+    min-height: 44px;
+    align-content: start;
+  }
+  .category-page {
+    padding-top: 48px;
+    padding-bottom: 96px;
+  }
+  .category-page h1 {
+    font-size: var(--text-h3);
+    line-height: var(--leading-h3);
+    margin-block: 24px;
+  }
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: var(--text-body-sm);
+  }
+  .category-page .recommendations-section {
+    margin-top: 40px;
+  }
+  @media (max-width: 767px) {
+    .feed-availability {
+      padding: 12px;
+    }
+    .category-page {
+      padding-top: 32px;
+      padding-bottom: 64px;
+    }
+    .category-page h1 {
+      font-size: var(--text-h4);
+      line-height: var(--leading-h4);
+    }
+  }
+}

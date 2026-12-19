@@ -19,7 +19,7 @@ export function ArticleMetadata({
   return (
     <div className="article-metadata">
       {category && <Link to={`/category/${category.slug}`}>{category.label}</Link>}
-      {!category && <span>{article.publisher === 'cnn' ? 'CNN Indonesia' : 'CNBC Indonesia'}</span>}
+      <span>{article.publisher === 'cnn' ? 'CNN Indonesia' : 'CNBC Indonesia'}</span>
       {date && !Number.isNaN(date.getTime()) && (
         <time dateTime={date.toISOString()}>{dateFormat.format(date)}</time>
       )}

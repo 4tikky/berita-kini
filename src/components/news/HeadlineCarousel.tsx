@@ -40,6 +40,9 @@ export function HeadlineCarousel({ articles }: { articles: readonly NewsArticle[
       >
         <div className="headline-copy">
           <p className="headline-label">Headline</p>
+          <p className="headline-publisher">
+            {article.publisher === 'cnn' ? 'CNN Indonesia' : 'CNBC Indonesia'}
+          </p>
           <h1>
             <Link to={`/news/${article.id}`}>{article.title}</Link>
           </h1>

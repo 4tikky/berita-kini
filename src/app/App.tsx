@@ -2,7 +2,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { RouteShell } from '../components/layout/RouteShell';
 import { HomePage } from '../pages/HomePage';
-import { CategoryPage, NewsPage, NotFoundPage } from '../pages/RoutePlaceholders';
+import { NewsPage, NotFoundPage } from '../pages/RoutePlaceholders';
+import { CategoryPage } from '../pages/CategoryPage';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } },

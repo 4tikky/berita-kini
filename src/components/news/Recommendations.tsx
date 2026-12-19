@@ -1,4 +1,5 @@
-import { useId, useState } from 'react';
+import { useId } from 'react';
+import { useSearchParams } from 'react-router';
 import type { NewsArticle } from '../../types/news';
 import { recommendationPage } from '../../utils/homepage';
 import { Pagination } from '../ui/Pagination';
@@ -6,19 +7,42 @@ import { SectionHeading } from '../ui/SectionHeading';
 import { EmptyState } from '../ui/States';
 import { NewsCard } from './NewsCard';
 
-export function Recommendations({ articles }: { articles: readonly NewsArticle[] }) {
-  const [query, setQuery] = useState('');
-  const [page, setPage] = useState(1);
+export function Recommendations({
+  articles,
+  title = 'Rekomendasi Untuk Anda',
+}: {
+  articles: readonly NewsArticle[];
+  title?: string;
+}) {
+  const [params, setParams] = useSearchParams();
+  const query = params.get('q') ?? '';
+  const requestedPage = Number(params.get('page'));
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
   const headingId = useId();
   const results = recommendationPage(articles, query, page);
   const changeQuery = (value: string) => {
-    setQuery(value);
-    setPage(1);
+    setParams(
+      (previous) => {
+        const next = new URLSearchParams(previous);
+        if (value) next.set('q', value);
+        else next.delete('q');
+        next.delete('page');
+        return next;
+      },
+      { replace: true },
+    );
   };
+  const setPage = (value: number) =>
+    setParams((previous) => {
+      const next = new URLSearchParams(previous);
+      if (value > 1) next.set('page', String(value));
+      else next.delete('page');
+      return next;
+    });
   return (
     <section className="recommendations-section" aria-labelledby={headingId}>
       <div className="recommendations-toolbar">
-        <SectionHeading id={headingId}>Rekomendasi Untuk Anda</SectionHeading>
+        <SectionHeading id={headingId}>{title}</SectionHeading>
         <div className="news-search">
           <label htmlFor={`${headingId}-search`} className="sr-only">
             Cari berita

@@ -75,3 +75,7 @@ Browser verification is performed from the actual Vite origin `http://127.0.0.1:
 - Query keys are `['news','feed',publisher,category]` and reserved `['news','article',id]`. Feed query options use 5-minute freshness, 30-minute garbage collection, no automatic retry and no focus refetch. In-memory caching is not durable article storage. Service code is prepared but is not connected to a finished homepage.
 
 No alternative service is needed: both supplied APIs work with the case correction. Remaining limits concern full text, ranking, image availability, RSS retention, source terms, and variable latency rather than a blocking feed outage.
+
+## Phase D integration follow-up
+
+The homepage now concurrently observes the existing CNN/CNBC latest query options. All eight category pages use approved mappings; Terbaru reuses latest caches and topics use only CNN. A limited production-browser live check returned HTTP 200 for the two latest feeds, seven CNN topics and case-sensitive backup lifestyle endpoint: 200 aggregate latest records, 100 for six topics, 10 for lifestyle in the final snapshot, and 100 backup posts. Failure scenarios are separately intercepted regression tests, not real outages. See [Phase D report](phase-d-report.md) for current architecture/results and `.local/phase-d/` for private timestamped evidence. Original Phase B measurements above remain historical, not current service guarantees.
