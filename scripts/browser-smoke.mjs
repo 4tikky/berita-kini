@@ -58,7 +58,7 @@ try {
         '.news-grid',
         '.news-card .article-image',
         '.pagination',
-        '.promotion-placeholder',
+        '.editorial-promotion',
         '.site-footer',
       ].map((selector) => {
         const element = document.querySelector(selector);
@@ -71,6 +71,11 @@ try {
   const initialLinks = await page.locator('.site-nav').allTextContents();
   await page.evaluate(() => window.scrollTo(0, 480));
   await page.locator('.site-header.is-scrolled').waitFor();
+  await page.waitForFunction(
+    () =>
+      getComputedStyle(document.querySelector('.site-header')).backgroundColor ===
+      'rgb(0, 153, 255)',
+  );
   assert.deepEqual(await page.locator('.site-nav').allTextContents(), initialLinks);
   await page.screenshot({ path: `${folder}/scrolled-${pass}.png` });
   result.checks.push('Sticky/scrolled header changes appearance while retaining categories');
@@ -138,7 +143,7 @@ try {
     if (state === 'empty') await page.getByText('Belum ada headline untuk ditampilkan.').waitFor();
   }
   result.checks.push('Reusable loading/error/empty collection states');
-  for (const width of [1440, 1280, 1024, 768, 390, 360]) {
+  for (const width of [1920, 1440, 1280, 1024, 768, 390, 360]) {
     await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
     await open();
     assert(
@@ -158,7 +163,7 @@ try {
     result.widths.push({ width, columns, overflow: false });
   }
   result.checks.push(
-    'All requested viewport widths: 1440/1280/1024/768/390/360 with expected grids and no page overflow',
+    'All requested viewport widths: 1920/1440/1280/1024/768/390/360 with expected grids and no page overflow',
   );
   await page.setViewportSize({ width: 390, height: 844 });
   await open();

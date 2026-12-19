@@ -3,6 +3,7 @@ import { decodeArticleId } from '../utils/article';
 export const COMMENT_LIMIT = 50;
 export const MAX_THREADS = 500;
 export const MAX_REPLIES = 100;
+export const MAX_COMMENT_STORAGE_LENGTH = 500_000;
 export interface LocalReply {
   id: string;
   text: string;
@@ -29,7 +30,7 @@ const validEntry = (value: unknown): value is LocalReply =>
 export function parseComments(raw: string | null, articleId: string): LocalComment[] {
   if (!decodeArticleId(articleId)) throw new Error('Invalid article identity');
   if (raw === null) return [];
-  if (raw.length > 500_000) throw new Error('Stored comments too large');
+  if (raw.length > MAX_COMMENT_STORAGE_LENGTH) throw new Error('Stored comments too large');
   const parsed: unknown = JSON.parse(raw);
   if (
     !record(parsed) ||
@@ -65,6 +66,22 @@ export function serializeComments(articleId: string, comments: readonly LocalCom
   const raw = JSON.stringify({ version: 1, articleId, comments });
   parseComments(raw, articleId);
   return raw;
+}
+
+/** Validation always runs, including memory-only sessions. Only storage writes may degrade. */
+export function saveComments(
+  articleId: string,
+  comments: readonly LocalComment[],
+  storage: Pick<Storage, 'setItem'> | null,
+) {
+  const raw = serializeComments(articleId, comments);
+  if (!storage) return 'memory' as const;
+  try {
+    storage.setItem(commentStorageKey(articleId), raw);
+    return 'persistent' as const;
+  } catch {
+    return 'memory' as const;
+  }
 }
 
 export function appendComment(

@@ -16,3 +16,4 @@ playwright-report/
 *.tsbuildinfo
 
 scripts/detail-smoke.mjs
+scripts/release-smoke.mjs

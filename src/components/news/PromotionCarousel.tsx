@@ -1,5 +1,6 @@
 import { useCarousel } from '../../hooks/useCarousel';
 import { ArticleImage } from './ArticleImage';
+import { Link } from 'react-router';
 
 export interface PromotionSlide {
   id: string;
@@ -21,23 +22,32 @@ export function PromotionCarousel({ slides = [] }: { slides?: readonly Promotion
       {slide ? (
         <ArticleImage src={slide.imageUrl} alt={slide.alt} className="promotion-artwork" />
       ) : (
-        <div className="promotion-placeholder">
+        <div className="editorial-promotion">
           <div>
-            <p className="promotion-kicker">Ruang promosi</p>
+            <p className="promotion-kicker">Pilihan bacaan hari ini</p>
             <h2>
-              Malang Mbois
+              Jelajahi kabar
               <br />
-              City Tour
+              dari berbagai sisi.
             </h2>
-            <p>Artwork resmi belum tersedia.</p>
+            <p>
+              Temukan ringkasan berita terbaru dari CNN Indonesia dan CNBC Indonesia dalam satu
+              tempat.
+            </p>
+            <Link className="editorial-promotion-link" to="/category/terbaru">
+              Baca berita terbaru <i className="bi bi-arrow-right" aria-hidden="true" />
+            </Link>
+            <p className="editorial-promotion-note">Banner editorial independen Berita Kini.</p>
           </div>
-          <div className="promotion-pending">
-            <i className="bi bi-image" aria-hidden="true" />
-            <span>
-              Placeholder sementara
-              <br />
-              Menunggu aset kampanye
-            </span>
+          <div className="editorial-promotion-art" aria-hidden="true">
+            <div className="editorial-paper">
+              <span>Berita Kini</span>
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+            <span className="editorial-paper-badge">Baca. Pahami. Jelajahi.</span>
           </div>
         </div>
       )}

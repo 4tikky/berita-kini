@@ -131,8 +131,12 @@ try {
     });
     await page.goto(base);
     await ready(page);
-    await page.getByText('CNN Indonesia: Tersedia.', { exact: true }).waitFor();
-    await page.getByText('CNBC Indonesia: Tersedia.', { exact: true }).waitFor();
+    await page
+      .locator('.provider-status[data-provider="cnn"][data-state="ready"]')
+      .waitFor({ state: 'attached' });
+    await page
+      .locator('.provider-status[data-provider="cnbc"][data-state="ready"]')
+      .waitFor({ state: 'attached' });
     result.checks.push({
       check: 'Live homepage, both providers',
       count: await page.locator('.pagination p').innerText(),
@@ -155,7 +159,7 @@ try {
     await page.getByRole('button', { name: 'Halaman 2', exact: true }).click();
     await shot(page, 'pagination-live');
     await page.getByRole('button', { name: 'Halaman 1', exact: true }).click();
-    for (const width of [1440, 1280, 1024, 768, 390, 360]) {
+    for (const width of [1920, 1440, 1280, 1024, 768, 390, 360]) {
       await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
       assert(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -163,7 +167,7 @@ try {
       );
       if (width === 390) await shot(page, 'homepage-live-390');
     }
-    result.checks.push('Live homepage six widths: no horizontal overflow');
+    result.checks.push('Live homepage seven widths: no horizontal overflow');
     await page.setViewportSize({ width: 1440, height: 1000 });
     for (const category of categories) {
       const link = page.locator(`.site-nav a[href="/category/${category}"]`);
@@ -172,10 +176,9 @@ try {
       await page.getByRole('heading', { name: label, exact: true }).waitFor();
       await ready(page);
       await page
-        .locator('.provider-status')
+        .locator('.provider-status[data-state="ready"]')
         .last()
-        .getByText(/Tersedia|cadangan/)
-        .waitFor();
+        .waitFor({ state: 'attached' });
       assert.equal(await cards(page).count(), 8);
       result.checks.push({ category, results: await page.locator('.pagination p').innerText() });
       if (category === 'nasional') {

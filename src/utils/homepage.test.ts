@@ -59,9 +59,9 @@ describe('carousel boundaries and empty data', () => {
   });
   it('renders indicators only for supplied multi-slide promotions', () => {
     const slide = { id: 'test', imageUrl: 'data:image/svg+xml,<svg/>', alt: 'Test artwork' };
-    expect(renderToStaticMarkup(createElement(PromotionCarousel))).toContain(
-      'Artwork resmi belum tersedia',
-    );
+    expect(
+      renderToStaticMarkup(createElement(MemoryRouter, null, createElement(PromotionCarousel))),
+    ).toContain('Banner editorial independen Berita Kini.');
     expect(
       renderToStaticMarkup(createElement(PromotionCarousel, { slides: [slide] })),
     ).not.toContain('Pilih promosi');

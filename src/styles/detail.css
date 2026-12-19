@@ -123,7 +123,8 @@
     justify-items: start;
     gap: 24px;
     margin-top: 96px;
-    min-height: 420px;
+    min-height: 100dvh;
+    align-content: start;
   }
   .article-resolution-state h1 {
     overflow-wrap: anywhere;

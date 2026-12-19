@@ -5,7 +5,7 @@ import {
   commentStorageKey,
   deleteComment,
   parseComments,
-  serializeComments,
+  saveComments,
 } from '../../services/localComments';
 import type { LocalComment, LocalReply } from '../../services/localComments';
 import { pagination } from '../../utils/pagination';
@@ -133,16 +133,24 @@ export function LocalComments({ articleId }: { articleId: string }) {
   const replyCount = state.comments.reduce((count, item) => count + item.replies.length, 0);
   const save = (comments: LocalComment[]) => {
     if (state.mode === 'corrupt') return false;
-    let mode = state.mode;
-    if (mode === 'persistent') {
+    let storage: Storage | null = null;
+    if (state.mode === 'persistent') {
       try {
-        window.localStorage.setItem(
-          commentStorageKey(articleId),
-          serializeComments(articleId, comments),
-        );
+        storage = window.localStorage;
       } catch {
-        mode = 'memory';
+        /* The validated update stays session-local. */
       }
+    }
+    let mode: 'persistent' | 'memory';
+    try {
+      mode = saveComments(articleId, comments, storage);
+    } catch {
+      setState({
+        ...state,
+        message:
+          'Perubahan tidak disimpan: data komentar tidak valid atau melebihi batas ukuran. Hapus komentar lama untuk mengurangi ukuran.',
+      });
+      return false;
     }
     setState({
       comments,

@@ -18,6 +18,7 @@
     "test:watch": "vitest",
     "test:browser": "node scripts/browser-smoke.mjs && node scripts/live-smoke.mjs && node scripts/detail-smoke.mjs",
     "test:preview": "node scripts/preview-smoke.mjs",
+    "test:release": "node scripts/release-smoke.mjs",
     "verify:api": "python scripts/verify-api.py"
   },
   "dependencies": {

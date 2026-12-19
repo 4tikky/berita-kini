@@ -1,77 +1,99 @@
 # Berita Kini
 
-Responsive Indonesian news portal for the supplied technical test. **Phase E:** live CNN/CNBC homepage, eight categories, responsive summary-based article detail, related/editorial news and browser-local comments/replies. See [the Phase E report](docs/phase-e-report.md). Deployment and Phase F work await review.
+A responsive Indonesian news portal built for a frontend technical assessment. It combines live CNN Indonesia and CNBC Indonesia feeds, eight category routes, searchable recommendations, article summaries and browser-local comments.
 
-## Local development
+Phase F/G is complete. See [the release QA report](docs/phase-fg-report.md) for measured results and remaining limitations. Deployment and assessment submission require Phase H approval; no deployment URL exists yet.
 
-Requires Node **22.13+** (24 LTS recommended) and npm. Python 3 is optional for the reproducible API audit. No environment variables, API keys, backend or database are needed.
+## Run locally
+
+Requires Node **22.13+** and npm. Verified on Windows with Node **24.11.0**, npm **11.6.1** and Edge **159.0.4402.55**. No API keys, environment variables, backend or database are required.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. Both development and production use live API data by default. No fixture is substituted after a failure. Explicit development-only `?fixture=1` opens the labeled deterministic preview; combine it with `count=0|1|2` or `state=loading|error|empty`. Fixture imports are stripped from production, where those controls cannot activate test content. Search uses `q` and pagination uses `page` URL parameters. The app lives directly in this repository.
+Open `http://127.0.0.1:5173`. To inspect the production build:
 
-| Command                                   | Purpose                                                                                               |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `npm run dev`                             | Vite development server on port 5173                                                                  |
-| `npm run typecheck`                       | Strict TypeScript application and configuration checks                                                |
-| `npm run lint`                            | ESLint, zero warnings                                                                                 |
-| `npm run format` / `npm run format:check` | Write/check Prettier formatting                                                                       |
-| `npm test` / `npm run test:watch`         | Vitest utilities, adapters, request errors and fallback tests                                         |
-| `npm run build`                           | Type check, static production build and build privacy assertion                                       |
-| `npm run preview`                         | Production bundle preview on port 4173                                                                |
-| `npm run test:browser`                    | Homepage/category/detail/comment checks and six widths in installed Edge; requires dev server         |
-| `npm run test:preview`                    | Production routes/refresh, no fixture leakage and reference privacy; requires dev and preview servers |
-| `npm run verify:api`                      | Sequential Python HTTP audit; requires internet and local `references/` for ignored payload evidence  |
+```sh
+npm run build
+npm run preview
+```
 
-Browser checks use Playwright with installed Edge. `test:browser` preserves the Phase C fixture/visual checks and adds intercepted feed/category and detail/comment scenarios. `test:preview` checks production feeds, categories, article resolution and comments with intercepted data; these are deterministic regression tests, **not live API checks**. Evidence stays under ignored `.local/phase-c/`, `.local/phase-d/` and `.local/phase-e/`. To deliberately run the separate limited real-network check against a built preview, use PowerShell:
+Open `http://127.0.0.1:4173`. Both modes use live API data by default. API failures never substitute fixture news. Optional Python 3 is needed only for the historical API audit.
+
+## Features and stack
+
+- Responsive homepage, sticky header, mobile navigation, keyboard-operated headline carousel and approved original editorial banner.
+- Eight categories, case-insensitive search, eight-item pagination and URL-backed search/page history.
+- Stable article links, cached or bounded cold lookup, genuine summaries, related/editorial selections and original publisher links.
+- Validated browser-local comments and one-level replies, pagination, confirmed deletion and explicit storage-failure feedback.
+- Accessible form labels, skip link, visible focus, reduced-motion support, reserved image slots and honest missing-data states.
+- Newsletter form demonstration; it does not subscribe or transmit an email address.
+
+React 19, TypeScript, Vite, Tailwind CSS 4, React Router, TanStack Query, Inter and Bootstrap Icons. Vitest and Playwright cover utilities, services and browser flows. Only the 12 used Bootstrap SVG icons are bundled; no icon font is downloaded.
+
+## Architecture and data
+
+| Directory                  | Responsibility                                                                                |
+| -------------------------- | --------------------------------------------------------------------------------------------- |
+| `src/app`, `src/pages`     | Router/query providers and homepage, category, detail and 404 orchestration                   |
+| `src/components`           | Shared layout, UI controls, news presentation and local comments                              |
+| `src/services`             | Independent API adapters, bounded HTTP requests, article lookup and validated comment storage |
+| `src/hooks`, `src/utils`   | Query composition, carousel state, stable identity, aggregation, filtering and pagination     |
+| `src/styles`, `src/assets` | Documented tokens, responsive styles, self-hosted font and icon selection                     |
+| `src/dev`                  | Explicit development fixtures, stripped from production                                       |
+| `scripts`, `docs`          | Reproducible checks, API/design decisions and phase reports                                   |
+
+Routes are `/`, `/category/:category`, `/news/:id` and catch-all. Categories are Terbaru, Nasional, Internasional, Ekonomi, Olahraga, Teknologi, Hiburan and Gaya Hidup.
+
+Primary API: [berita-indo-api-next](https://berita-indo-api-next.vercel.app/). Verified CNN backup: [API Berita Indonesia](https://api-berita-indonesia-iota.vercel.app/). Homepage/Terbaru share CNN/CNBC latest query keys; topic pages request only their CNN feed. See [API verification](docs/api-verification.md) for endpoints, adapters, CORS and the backup lifestyle route's case sensitivity.
+
+Queries stay fresh for five minutes, remain in memory for 30 minutes and share in-flight requests. Unobserved requests cancel. There are no automatic retries or focus-triggered refetches. Eligible CNN network/server/schema failures try the verified backup; 4xx responses do not. Publishers fail independently, successful cached data survives failed updates, and retry feedback identifies the affected source.
+
+Article IDs reversibly encode a validated publisher URL. Cold lookup checks one verified hinted/latest feed rather than scanning every category. Missing RSS entries and service errors have separate states. All article routes retain the validated publisher link. Source strings and comments render as text, never injected HTML.
+
+Comments use a per-article versioned localStorage envelope, 50-character text limit, real submission timestamps and bounded thread/reply/serialized sizes. Validation runs before persistent or memory-only updates. Corrupt data requires a confirmed reset. Storage denial/quota failure is disclosed; memory-only comments last until the page closes. Tabs do not merge edits.
+
+## Validation
+
+| Command                                                     | Verified result on 20 December 2026                                                      |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `npm ci`                                                    | Clean install succeeds with the committed lockfile                                       |
+| `npm run typecheck`, `npm run lint`, `npm run format:check` | Pass; lint has zero warnings                                                             |
+| `npm test`                                                  | 96 tests pass in nine files, including the original 91 regressions                       |
+| `npm run build`                                             | Pass; production fixture/reference privacy assertions pass                               |
+| `npm run test:browser`                                      | 32 development browser groups; requires the dev server                                   |
+| `npm run test:preview`                                      | 21 production browser groups; requires dev and preview servers                           |
+| `npm run test:release`                                      | 112 production page/state/width checks; requires preview and installed Edge              |
+| `npm run verify:api`                                        | Optional broader HTTP audit; requires internet and private local references for evidence |
+
+Browser tests use intercepted data unless explicitly run in live mode. They cover errors, partial failures, backup, races, search/history, direct refresh, missing images/metadata, comments/replies and corrupt/denied/quota storage. Release checks cover **1920/1440/1280/1024/768/390/360 px**. Optional `AXE_PATH` points to an installed `axe-core/axe.min.js` for accessibility scans; the application has no axe/Lighthouse runtime dependency.
+
+For the separate, limited genuine-network checks against preview (PowerShell):
 
 ```powershell
 $env:LIVE_API='1'
 $env:SMOKE_BASE_URL='http://127.0.0.1:4173'
 node scripts/live-smoke.mjs
-# Optional: limited genuine detail navigation/refresh (five API requests)
 node scripts/detail-smoke.mjs
 Remove-Item Env:LIVE_API, Env:SMOKE_BASE_URL
 ```
 
-It checks the two latest publishers, seven CNN topic feeds and one backup lifestyle URL. It stores only counts/statuses and screenshots locally, not raw API payloads. `npm run verify:api` remains the historical, broader Phase B HTTP audit.
+The first checks both latest publishers, seven CNN topics and one backup endpoint. The second checks cached article navigation and cold refresh. These require internet and may fail when upstream services change. Local evidence is ignored under `.local/`; screenshots and raw reports are not published.
 
-## Architecture
+Development-only `?fixture=1` opens a clearly labeled deterministic preview. Production strips its imports and ignores fixture controls. `q` and `page` are ordinary search/pagination parameters.
 
-- `src/app/`: React Router and TanStack Query providers.
-- `src/components/ui/`: buttons, fields, pagination, section heading, loading/error/empty states.
-- `src/components/layout/`: shared header/mobile navigation, footer/newsletter demo, brand placeholder and route shell.
-- `src/components/news/`: headline/promotion carousels, ranked items, cards, reserved images, metadata and searchable/paginated recommendations.
-- `src/pages/`: live homepage orchestration, reusable category/detail pages and separate homepage presentation.
-- `src/dev/`: original deterministic test content/artwork; excluded from the production import graph.
-- `src/hooks/`: independent concurrent feed queries and bounded keyboard carousel state.
-- `src/constants/`, `src/types/`: approved categories and normalized news types.
-- `src/services/`: separate response adapters, bounded HTTP requests, verified feed endpoints/query options and bounded cached/hinted article resolution and validated versioned local comments.
-- `src/utils/`: reversible article identity, URL/date normalization, deterministic aggregation/editorial selection and eight-item pagination.
-- `src/styles/`: printed reference tokens, estimated layout values and base/component styles.
-- `src/assets/fonts/`: self-hosted Inter Latin variable font.
-- `public/assets/licenses/`: Inter and Bootstrap Icons license notices.
-- `scripts/`: API audit, browser smoke and build privacy checks.
+## Design, assets and limitations
 
-Routes: `/`, `/category/:category`, `/news/:id`, and catch-all. Terbaru shares CNN/CNBC latest caches with the homepage; other categories fetch only their verified CNN topic feed. Unknown categories and malformed IDs show 404. Queries have five-minute freshness, 30-minute in-memory retention and no automatic retries/focus refetch. Navigation cancels unobserved pending requests; cached successful data remains during failed background updates.
+The supplied technical-test PDF defines functionality; the [original Figma design](https://www.figma.com/design/8S0WY7A17MxAe08rCha7XN/Example-Project?node-id=642-3237) and private local exports define the visual reference. Figma access was unavailable, so geometry remains raster-informed rather than verified layer specifications. See [design documentation](docs/design-system.md). Mobile behavior is an implementation adaptation because no mobile frames were supplied.
 
-Article IDs encode the publisher and canonical source URL. Optional `category` hints help cold CNN detail routes while preserving stable identity. Resolution prefers cached topic metadata, then checks one verified hinted/latest feed. Service failures and missing RSS entries have different UI states, and every valid route retains the original publisher link. Detail shows only the actual API summary, never an invented full article. Document titles follow the current route/article.
+Official Berita Kini logo variants and Malang Mbois artwork were unavailable. The user approved the original text wordmark and clearly independent editorial banner in Phase F/G. No screenshot graphics or unrelated East Java logo were used. Inter OFL and Bootstrap Icons MIT notices ship in `public/assets/licenses/`.
 
-Comments and one-level replies are a clearly disclosed browser-local demonstration. Each article has a validated version-1 localStorage envelope keyed by its stable ID. Maximum text length is 50 UTF-16 code units, with real local timestamps, actual counts, pagination and confirmed deletion. Corrupt data requires a confirmed per-article reset. Denied/quota storage uses an announced memory-only mode. No production comments are seeded or sent to a server. Comments remain on this browser/origin; simultaneous tabs do not merge edits.
+APIs supply summaries, not full articles, authors or permanent archives. Older articles can leave RSS feeds; remote images and services can fail. Editorial selections are heuristics, not measured reader rankings. Comments and the newsletter are local demonstrations. Public reuse rights for publisher content/photos remain unresolved; API availability does not grant those rights. Mobile performance remains sensitive to client-side rendering, feed latency, remote images and device speed; exact audit results and missed internal targets are disclosed in the release report.
 
-## Data and design evidence
+## Deployment and privacy
 
-CNN is verified for all eight categories on both APIs. CNBC latest is verified on the primary API; Antara latest is an additional verified alternative. Only CNN and CNBC are implemented as normalized publishers. Backup CNN lifestyle requires **`/cnn/gayaHidup`**, despite the lowercase route in its README. The APIs supply summaries, not full bodies. See [API verification](docs/api-verification.md) for measured results, schema differences, CORS and limitations.
+For a future approved Vercel deployment, import this repository, use the Vite preset, `npm ci`, `npm run build` and output directory `dist`. `vercel.json` provides SPA rewrites for direct category/article refresh while preserving static assets. No secrets or environment configuration are needed. Confirm hosted route refresh, favicon/robots MIME types, live API CORS, mobile behavior and private-path exclusion on the actual host before submission. Add final-origin canonical/Open Graph URLs only after the deployment URL is known.
 
-Tokens follow the printed local exports, including primary `#0099FF`. The observed raster `#0090FF` is documented, not substituted. Body-large is **18/26 px**, correcting the Phase A transcription. See [design system](docs/design-system.md) for confirmed values versus layout estimates, accessibility choices, and asset origins.
-
-Berita Kini brand artwork and the Malang Mbois banner remain pending. Development placeholders are labeled. API photos remain remote; no news photographs or page screenshots have been extracted into application assets.
-
-## Static deployment and privacy
-
-`vercel.json` builds `dist/` and rewrites application paths to `index.html` for direct navigation/refresh. Static assets retain their file paths. No deployment has been performed through Phase E. Check the eventual hosted URL and refresh behavior before delivery.
-
-`references/` is private local evidence: ignored by Git, denied by the Vite file server, excluded from Vercel uploads and absent from `dist/`. It is not needed to install/build the app. Never force-add this directory. Dependencies, environment files, `.local/`, `.vercel/`, coverage and build output are also ignored. Public builds retain required asset license notices.
+`references/` contains private local originals: Git-ignored, denied by the dev server, excluded from Vercel uploads and absent from the build. It is unnecessary for installation/build. Never force-add it. `.local/`, environment files, `.vercel/`, dependencies and build output are also ignored. Do not deploy or submit until Phase H is approved and the content-use decision is resolved.

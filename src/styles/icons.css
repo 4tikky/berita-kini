@@ -1,0 +1,52 @@
+/* Bootstrap Icons v1.13.2, MIT. Use the original SVGs for the 12 icons used here. */
+.bi {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}
+.bi::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+.bi-arrow-right {
+  --icon: url('../../node_modules/bootstrap-icons/icons/arrow-right.svg');
+}
+.bi-arrow-up-right {
+  --icon: url('../../node_modules/bootstrap-icons/icons/arrow-up-right.svg');
+}
+.bi-calendar4 {
+  --icon: url('../../node_modules/bootstrap-icons/icons/calendar4.svg');
+}
+.bi-chevron-left {
+  --icon: url('../../node_modules/bootstrap-icons/icons/chevron-left.svg');
+}
+.bi-chevron-right {
+  --icon: url('../../node_modules/bootstrap-icons/icons/chevron-right.svg');
+}
+.bi-house {
+  --icon: url('../../node_modules/bootstrap-icons/icons/house.svg');
+}
+.bi-image {
+  --icon: url('../../node_modules/bootstrap-icons/icons/image.svg');
+}
+.bi-inbox {
+  --icon: url('../../node_modules/bootstrap-icons/icons/inbox.svg');
+}
+.bi-list {
+  --icon: url('../../node_modules/bootstrap-icons/icons/list.svg');
+}
+.bi-search {
+  --icon: url('../../node_modules/bootstrap-icons/icons/search.svg');
+}
+.bi-send-fill {
+  --icon: url('../../node_modules/bootstrap-icons/icons/send-fill.svg');
+}
+.bi-x-lg {
+  --icon: url('../../node_modules/bootstrap-icons/icons/x-lg.svg');
+}

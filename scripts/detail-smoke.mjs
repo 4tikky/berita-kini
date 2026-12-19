@@ -106,8 +106,12 @@ try {
   watch(page);
   if (live) {
     await page.goto(base);
-    await page.getByText('CNN Indonesia: Tersedia.', { exact: true }).waitFor();
-    await page.getByText('CNBC Indonesia: Tersedia.', { exact: true }).waitFor();
+    await page
+      .locator('.provider-status[data-provider="cnn"][data-state="ready"]')
+      .waitFor({ state: 'attached' });
+    await page
+      .locator('.provider-status[data-provider="cnbc"][data-state="ready"]')
+      .waitFor({ state: 'attached' });
     const card = page.locator('.news-grid .news-card').first();
     const heading = await card.locator('h3 a').innerText();
     await card.locator('h3 a').click();
@@ -259,7 +263,7 @@ try {
     result.checks.push(
       'Actual comment counts, five-item pages, selector, deliberate delete confirmation/cancellation and reply deletion',
     );
-    for (const width of [1440, 1280, 1024, 768, 390, 360]) {
+    for (const width of [1920, 1440, 1280, 1024, 768, 390, 360]) {
       await page.setViewportSize({ width, height: width < 768 ? 844 : 1000 });
       assert(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -272,7 +276,7 @@ try {
       result.widths.push({ width, columns, overflow: false });
       await shot(page, `detail-${width}-${pass}`);
     }
-    result.checks.push('Six responsive widths with comments/reply controls and expected columns');
+    result.checks.push('Seven responsive widths with comments/reply controls and expected columns');
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page.evaluate(
       (key) => localStorage.setItem(key, '{broken'),

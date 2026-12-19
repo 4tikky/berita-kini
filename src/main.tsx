@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import 'bootstrap-icons/font/bootstrap-icons.css';
+import './styles/icons.css';
 import './styles/index.css';
 import './styles/homepage.css';
 import { App } from './app/App';

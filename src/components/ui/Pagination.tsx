@@ -30,7 +30,7 @@ export function Pagination({
           onClick={() => onPageChange(state.page - 1)}
         >
           <i className="bi bi-chevron-left" aria-hidden="true" />
-          <span className="pagination-direction">Previous</span>
+          <span className="pagination-direction">Sebelumnya</span>
         </Button>
         {pages.map((item, index) => (
           <span key={item} className="inline-flex items-center gap-1">
@@ -53,7 +53,7 @@ export function Pagination({
           disabled={state.page >= state.totalPages}
           onClick={() => onPageChange(state.page + 1)}
         >
-          <span className="pagination-direction">Next</span>
+          <span className="pagination-direction">Berikutnya</span>
           <i className="bi bi-chevron-right" aria-hidden="true" />
         </Button>
       </div>

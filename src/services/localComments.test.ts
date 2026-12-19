@@ -6,6 +6,7 @@ import {
   deleteComment,
   parseComments,
   serializeComments,
+  saveComments,
 } from './localComments';
 
 const id = homepageFixtures[0]!.id;
@@ -80,4 +81,46 @@ describe('versioned local comment data', () => {
       '<img src=x onerror=alert(1)>',
     );
   });
+  it('persists valid data and degrades only storage failures to memory', () => {
+    const setItem = vi.fn();
+    expect(saveComments(id, [entry], { setItem })).toBe('persistent');
+    expect(setItem).toHaveBeenCalledWith(commentStorageKey(id), serializeComments(id, [entry]));
+    expect(saveComments(id, [entry], null)).toBe('memory');
+    expect(
+      saveComments(id, [entry], {
+        setItem: () => {
+          throw new DOMException('Quota', 'QuotaExceededError');
+        },
+      }),
+    ).toBe('memory');
+  });
+  it.each([true, false])(
+    'rejects invalid schema before any update, storage available: %s',
+    (available) => {
+      const setItem = vi.fn();
+      expect(() =>
+        saveComments(id, [{ ...entry, text: 'x'.repeat(51) }], available ? { setItem } : null),
+      ).toThrow();
+      expect(setItem).not.toHaveBeenCalled();
+    },
+  );
+  it.each([true, false])(
+    'enforces serialized size even with valid individual entries, storage available: %s',
+    (available) => {
+      const comments = Array.from({ length: 100 }, (_, i) => ({
+        ...entry,
+        id: `root-${i}`,
+        replies: Array.from({ length: 50 }, (_, j) => ({
+          id: `reply-${i}-${j}`,
+          text: 'x'.repeat(50),
+          createdAt: entry.createdAt,
+        })),
+      }));
+      const setItem = vi.fn();
+      expect(() => saveComments(id, comments, available ? { setItem } : null)).toThrow(
+        'Stored comments too large',
+      );
+      expect(setItem).not.toHaveBeenCalled();
+    },
+  );
 });

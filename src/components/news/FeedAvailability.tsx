@@ -4,19 +4,32 @@ import { Button } from '../ui/Button';
 export function FeedAvailability({
   providers,
 }: Pick<ReturnType<typeof useNewsCollection>, 'providers'>) {
+  const hasNotice = (provider: (typeof providers)[number]) =>
+    provider.isPending ||
+    provider.isError ||
+    provider.isFetching ||
+    provider.data?.usedFallback ||
+    provider.data?.articles.length === 0;
+  const hasVisibleNotice = providers.some(
+    (provider) =>
+      provider.isError || provider.data?.usedFallback || provider.data?.articles.length === 0,
+  );
   return (
-    <aside className="feed-availability" aria-label="Ketersediaan sumber berita">
-      <p className="source-disclosure">
-        Berita dan foto dari{' '}
-        {providers
-          .map(({ publisher }) => (publisher === 'cnn' ? 'CNN Indonesia' : 'CNBC Indonesia'))
-          .join(' / ')}
-        . Hak milik penerbit masing-masing.
-      </p>
+    <aside
+      className={`feed-availability ${hasVisibleNotice ? '' : 'sr-only'}`}
+      hidden={!providers.some(hasNotice)}
+      aria-label="Ketersediaan sumber berita"
+    >
       {providers.map((provider) => {
         const name = provider.publisher === 'cnn' ? 'CNN Indonesia' : 'CNBC Indonesia';
         return (
-          <div key={provider.publisher} className="provider-status">
+          <div
+            key={provider.publisher}
+            className="provider-status"
+            data-provider={provider.publisher}
+            data-state={provider.isPending ? 'pending' : provider.isError ? 'error' : 'ready'}
+            hidden={!hasNotice(provider)}
+          >
             <p role="status">
               {name}:{' '}
               {provider.isPending

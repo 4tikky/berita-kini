@@ -10,25 +10,10 @@ export function SiteFooter() {
       <Container className="footer-grid">
         <div className="footer-about">
           <Brand footer />
-          <p className="copyright">
-            © {new Date().getFullYear()} Berita Kini. All Rights Reserved.
+          <p className="copyright">© {new Date().getFullYear()} Berita Kini.</p>
+          <p className="footer-description">
+            Ringkasan berita dari berbagai sumber. Baca artikel lengkap di situs penerbit.
           </p>
-          <h2>Ikuti Kami</h2>
-          <ul className="social-list" aria-label="Media sosial — tautan resmi belum tersedia">
-            {['youtube', 'instagram', 'facebook'].map((name) => (
-              <li key={name}>
-                <span
-                  className="social-pending"
-                  role="img"
-                  aria-label={`${name} — tautan resmi belum tersedia`}
-                  title="Tautan resmi belum tersedia"
-                >
-                  <i className={`bi bi-${name}`} aria-hidden="true" />
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="footer-pending-note">Tautan media sosial resmi belum tersedia.</p>
         </div>
         <nav aria-label="Telusuri" className="footer-navigation">
           <h2>Telusuri</h2>
@@ -43,16 +28,23 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
-        <div className="footer-help">
-          <h2>Bantuan</h2>
+        <div className="footer-sources">
+          <h2>Sumber Berita</h2>
           <ul>
-            {['Kontak Kami', 'Laporan Pembajakan', 'Kebijakan'].map((label) => (
-              <li key={label}>
-                <span>{label}</span>
-                <small>Belum tersedia</small>
-              </li>
-            ))}
+            <li>
+              <a href="https://www.cnnindonesia.com/" target="_blank" rel="noopener noreferrer">
+                CNN Indonesia<span className="sr-only">, tab baru</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.cnbcindonesia.com/" target="_blank" rel="noopener noreferrer">
+                CNBC Indonesia<span className="sr-only">, tab baru</span>
+              </a>
+            </li>
           </ul>
+          <p className="footer-source-note">
+            Hak berita dan foto tetap pada penerbit masing-masing.
+          </p>
         </div>
         <NewsletterForm />
       </Container>
