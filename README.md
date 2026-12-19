@@ -2,11 +2,13 @@
 
 A responsive Indonesian news portal built for a frontend technical assessment. It combines live CNN Indonesia and CNBC Indonesia feeds, eight category routes, searchable recommendations, article summaries and browser-local comments.
 
-Phase F/G is complete. See [the release QA report](docs/phase-fg-report.md) for measured results and remaining limitations. Deployment and assessment submission require Phase H approval; no deployment URL exists yet.
+**Live demo:** [berita-kini-peach.vercel.app](https://berita-kini-peach.vercel.app/)
+
+Deployed on Vercel as a non-commercial SEAL technical assessment. See [hosted verification](docs/phase-h-report.md), [the earlier release QA report](docs/phase-fg-report.md) and [submission materials](docs/submission-package.md). The registration form has not been submitted.
 
 ## Run locally
 
-Requires Node **22.13+** and npm. Verified on Windows with Node **24.11.0**, npm **11.6.1** and Edge **159.0.4402.55**. No API keys, environment variables, backend or database are required.
+Requires Node **24.x** and npm. Verified on Windows with Node **24.11.0**, npm **11.6.1** and Edge **159.0.4402.55**. No API keys, environment variables, backend or database are required.
 
 ```sh
 npm ci
@@ -57,16 +59,17 @@ Comments use a per-article versioned localStorage envelope, 50-character text li
 
 ## Validation
 
-| Command                                                     | Verified result on 20 December 2026                                                      |
-| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `npm ci`                                                    | Clean install succeeds with the committed lockfile                                       |
-| `npm run typecheck`, `npm run lint`, `npm run format:check` | Pass; lint has zero warnings                                                             |
-| `npm test`                                                  | 96 tests pass in nine files, including the original 91 regressions                       |
-| `npm run build`                                             | Pass; production fixture/reference privacy assertions pass                               |
-| `npm run test:browser`                                      | 32 development browser groups; requires the dev server                                   |
-| `npm run test:preview`                                      | 21 production browser groups; requires dev and preview servers                           |
-| `npm run test:release`                                      | 112 production page/state/width checks; requires preview and installed Edge              |
-| `npm run verify:api`                                        | Optional broader HTTP audit; requires internet and private local references for evidence |
+| Command                                                     | Verified result on 20 December 2026                                                                                |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `npm ci`                                                    | Clean install succeeds with the committed lockfile                                                                 |
+| `npm run typecheck`, `npm run lint`, `npm run format:check` | Pass; lint has zero warnings                                                                                       |
+| `npm test`                                                  | 96 tests pass in nine files, including the original 91 regressions                                                 |
+| `npm run build`                                             | Pass; production fixture/reference privacy assertions pass                                                         |
+| `npm run test:browser`                                      | 32 development browser groups; requires the dev server                                                             |
+| `npm run test:preview`                                      | 21 production browser groups; requires dev and preview servers                                                     |
+| `npm run test:release`                                      | 112 production page/state/width checks; requires preview and installed Edge                                        |
+| `npm run test:hosted`                                       | Real production-host interactions, APIs/CORS, route refresh, static assets and privacy; requires internet and Edge |
+| `npm run verify:api`                                        | Optional broader HTTP audit; requires internet and private local references for evidence                           |
 
 Browser tests use intercepted data unless explicitly run in live mode. They cover errors, partial failures, backup, races, search/history, direct refresh, missing images/metadata, comments/replies and corrupt/denied/quota storage. Release checks cover **1920/1440/1280/1024/768/390/360 px**. Optional `AXE_PATH` points to an installed `axe-core/axe.min.js` for accessibility scans; the application has no axe/Lighthouse runtime dependency.
 
@@ -90,10 +93,22 @@ The supplied technical-test PDF defines functionality; the [original Figma desig
 
 Official Berita Kini logo variants and Malang Mbois artwork were unavailable. The user approved the original text wordmark and clearly independent editorial banner in Phase F/G. No screenshot graphics or unrelated East Java logo were used. Inter OFL and Bootstrap Icons MIT notices ship in `public/assets/licenses/`.
 
-APIs supply summaries, not full articles, authors or permanent archives. Older articles can leave RSS feeds; remote images and services can fail. Editorial selections are heuristics, not measured reader rankings. Comments and the newsletter are local demonstrations. Public reuse rights for publisher content/photos remain unresolved; API availability does not grant those rights. Mobile performance remains sensitive to client-side rendering, feed latency, remote images and device speed; exact audit results and missed internal targets are disclosed in the release report.
+APIs supply summaries, not full articles, authors or permanent archives. Older articles can leave RSS feeds; remote images and services can fail. Editorial selections are heuristics, not measured reader rankings. Comments and the newsletter are local demonstrations. The user authorized public sharing specifically for the SEAL assessment, which requires hosting and supplies the APIs. Publisher-content and supplied-design permissions have not been independently verified; attribution and API availability are not presented as an unrestricted reuse grant. Mobile performance remains sensitive to client-side rendering, feed latency, remote images and device speed; exact audit results and missed internal targets are disclosed in the release report.
 
 ## Deployment and privacy
 
-For a future approved Vercel deployment, import this repository, use the Vite preset, `npm ci`, `npm run build` and output directory `dist`. `vercel.json` provides SPA rewrites for direct category/article refresh while preserving static assets. No secrets or environment configuration are needed. Confirm hosted route refresh, favicon/robots MIME types, live API CORS, mobile behavior and private-path exclusion on the actual host before submission. Add final-origin canonical/Open Graph URLs only after the deployment URL is known.
+The verified production origin is `https://berita-kini-peach.vercel.app`. Vercel builds this repository root with the Vite preset, Node **24.x**, install command `npm ci`, build command `npm run build` and output `dist`. No application secrets or environment variables are required. The standard Vite SPA fallback in `vercel.json` supports direct category/article refresh; static assets retain their MIME types.
 
-`references/` contains private local originals: Git-ignored, denied by the dev server, excluded from Vercel uploads and absent from the build. It is unnecessary for installation/build. Never force-add it. `.local/`, environment files, `.vercel/`, dependencies and build output are also ignored. Do not deploy or submit until Phase H is approved and the content-use decision is resolved.
+For an authorized update, authenticate to your own Vercel account, link the intended project, then deploy:
+
+```sh
+npx vercel@69.5.1 login
+npx vercel@69.5.1 link
+npx vercel@69.5.1 deploy --prod
+```
+
+Confirm the account/project before deploying and rerun `npm run test:hosted` against the actual production origin. `SMOKE_BASE_URL` may select another HTTPS deployment; the default is the live demo above. This test uses genuine APIs and creates/deletes comments only inside its isolated browser's local storage. Hosted screenshots and machine-readable results stay in ignored `.local/phase-h/`.
+
+The assessment demo sends `X-Robots-Tag: noindex, nofollow` and equivalent HTML metadata. `robots.txt` permits crawling so crawlers can read noindex. This indexing preference does not provide access control or permission. Static canonical/Open Graph URLs use the actual production origin and an original 1200x630 sharing card. Route URLs/titles update in the browser; a client-rendered SPA does not provide independent server-rendered social previews for every article.
+
+`references/` contains private local originals: Git-ignored, denied by the dev server, excluded from Vercel uploads and absent from the build. It is unnecessary for installation/build. Never force-add it. `.local/`, environment files, `.vercel/`, dependencies and build output are also ignored. Public sharing is limited to the user-authorized assessment context. Do not submit the registration form or repurpose the demo commercially without separate authorization.

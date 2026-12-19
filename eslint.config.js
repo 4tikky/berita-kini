@@ -25,6 +25,7 @@ export default tseslint.config(
       'scripts/live-smoke.mjs',
       'scripts/detail-smoke.mjs',
       'scripts/release-smoke.mjs',
+      'scripts/hosted-smoke.mjs',
     ],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },

@@ -17,3 +17,4 @@ playwright-report/
 
 scripts/detail-smoke.mjs
 scripts/release-smoke.mjs
+scripts/hosted-smoke.mjs

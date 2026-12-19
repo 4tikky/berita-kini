@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0099ff"/>
+  <rect x="56" y="56" width="1088" height="518" rx="28" fill="#fff"/>
+  <text x="104" y="134" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#004c80">DEMO ASESMEN TEKNIS SEAL</text>
+  <text x="100" y="276" font-family="Arial,sans-serif" font-size="94" font-weight="700" letter-spacing="-4" fill="#000211">Berita <tspan fill="#00558e">Kini</tspan></text>
+  <text x="104" y="351" font-family="Arial,sans-serif" font-size="32" fill="#333d47">Ringkasan berita,</text>
+  <text x="104" y="396" font-family="Arial,sans-serif" font-size="32" fill="#333d47">berbagai sudut pandang.</text>
+  <rect x="104" y="461" width="218" height="44" rx="10" fill="#e0f0ff"/>
+  <text x="126" y="490" font-family="Arial,sans-serif" font-size="19" fill="#004c80">Proyek nonkomersial</text>
+  <g transform="translate(846 184) rotate(8 100 130)">
+    <rect width="218" height="278" rx="16" fill="#e0f0ff"/>
+    <rect x="26" y="28" width="166" height="100" rx="8" fill="#0099ff"/>
+    <rect x="26" y="156" width="166" height="12" rx="6" fill="#96ccff"/>
+    <rect x="26" y="186" width="132" height="12" rx="6" fill="#96ccff"/>
+    <rect x="26" y="216" width="148" height="12" rx="6" fill="#96ccff"/>
+  </g>
+</svg>

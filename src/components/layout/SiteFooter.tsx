@@ -14,6 +14,7 @@ export function SiteFooter() {
           <p className="footer-description">
             Ringkasan berita dari berbagai sumber. Baca artikel lengkap di situs penerbit.
           </p>
+          <p className="footer-source-note">Proyek nonkomersial untuk asesmen teknis SEAL.</p>
         </div>
         <nav aria-label="Telusuri" className="footer-navigation">
           <h2>Telusuri</h2>
